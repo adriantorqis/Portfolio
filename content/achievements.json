@@ -1,14 +1,5 @@
 [
   {
-    "slug": "top-5-percent",
-    "rank": "Top 5%",
-    "title": "Most Excellent Student",
-    "organizer": "School of Information Systems, BINUS University",
-    "year": null,
-    "story": "Recognized among the **Top 5% of the most academically excellent students** at the School of Information Systems (SoIS), BINUS University, for outstanding academic performance and consistent commitment to academic excellence.",
-    "sort_order": 0
-  },
-  {
     "slug": "ittoday",
     "rank": "1st",
     "title": "UI/UX Competition",
@@ -16,17 +7,7 @@
     "year": 2026,
     "context": "out of 150+ participants",
     "story": "Won **1st Place** out of **150+ participants** in the ITTODAY UI/UX competition with **Nurture**, an application designed to address postpartum depression by promoting better coordination between partners and supporting parental emotional well-being through mood analysis and shared caregiving.",
-    "sort_order": 1
-  },
-  {
-    "slug": "isfest",
-    "rank": "2nd",
-    "title": "UI/UX Competition",
-    "organizer": "ISFEST",
-    "year": 2026,
-    "context": "out of 120+ participants",
-    "story": "Placed **2nd** out of **120+ participants** in the ISFEST UI/UX competition with **SAUL (Spending Awareness and Understanding Loop)**, an adaptive financial wellness platform designed to help young adults build healthier spending habits through behavioral insights, personalized guidance, and smarter financial decision-making.",
-    "sort_order": 2
+    "sort_order": 0
   },
   {
     "slug": "switchfest",
@@ -36,7 +17,62 @@
     "year": 2026,
     "context": "out of 180+ participants",
     "story": "Won **1st Place** out of **180+ participants** in the Switchfest UI/UX competition with **Growey**, a parenting support application designed to help busy parents and nannies monitor children's development, encourage early literacy, and support healthy growth through smart reminders, educational features, and collaborative childcare management.",
+    "sort_order": 1
+  },
+  {
+    "slug": "brandui",
+    "rank": "1st",
+    "title": "International Business Case Competition",
+    "organizer": "BrandUI",
+    "year": null,
+    "story": "Won **1st Place** in the BrandUI International Business Case Competition.",
+    "sort_order": 2
+  },
+  {
+    "slug": "inception",
+    "rank": "1st",
+    "title": "National UI/UX Competition",
+    "organizer": "Inception",
+    "year": null,
+    "story": "Won **1st Place** in the Inception National UI/UX Competition.",
     "sort_order": 3
+  },
+  {
+    "slug": "study2challenge",
+    "rank": "1st",
+    "title": "National UI/UX Competition",
+    "organizer": "Study2Challenge",
+    "year": null,
+    "story": "Won **1st Place** in the Study2Challenge National UI/UX Competition.",
+    "sort_order": 4
+  },
+  {
+    "slug": "isfest",
+    "rank": "2nd",
+    "title": "UI/UX Competition",
+    "organizer": "ISFEST",
+    "year": 2026,
+    "context": "out of 120+ participants",
+    "story": "Placed **2nd** out of **120+ participants** in the ISFEST UI/UX competition with **SAUL (Spending Awareness and Understanding Loop)**, an adaptive financial wellness platform designed to help young adults build healthier spending habits through behavioral insights, personalized guidance, and smarter financial decision-making.",
+    "sort_order": 5
+  },
+  {
+    "slug": "invofest",
+    "rank": "2nd",
+    "title": "National UI/UX Competition",
+    "organizer": "InvoFest",
+    "year": null,
+    "story": "Placed **2nd** in the InvoFest National UI/UX Competition.",
+    "sort_order": 6
+  },
+  {
+    "slug": "gtnic",
+    "rank": "3rd",
+    "title": "National UI/UX Competition",
+    "organizer": "GTNIC",
+    "year": null,
+    "story": "Placed **3rd** in the GTNIC National UI/UX Competition.",
+    "sort_order": 7
   },
   {
     "slug": "itechno",
@@ -47,7 +83,7 @@
     "context": "out of 90+ participants",
     "tone": "bronze",
     "story": "Finished **4th** out of **90+ participants** at iTechno with **KIND (Clear Insights for Confident Dementia Care)**, a caregiver-focused application designed to support families caring for people living with dementia through coordinated caregiving, AI-assisted care guidance, behavioral monitoring, and shared family responsibilities.",
-    "sort_order": 4
+    "sort_order": 8
   },
   {
     "slug": "sokrates",
@@ -58,6 +94,15 @@
     "context": "out of 400 teams",
     "tone": "violet",
     "story": "Selected as one of **40 finalists** out of **400 teams** by developing **SIGAP**, an agentic AI solution designed to improve medicine procurement planning in Indonesian healthcare facilities. The solution integrates demand forecasting, procurement deviation detection, and root-cause diagnosis to identify potential drug shortages, supplier fulfilment issues, and excess inventory. By generating evidence-based corrective recommendations with pharmacist approval, SIGAP aims to improve procurement efficiency, reduce medicine wastage, and strengthen medicine availability.",
-    "sort_order": 5
+    "sort_order": 9
+  },
+  {
+    "slug": "top-5-percent",
+    "rank": "Top 5%",
+    "title": "Most Excellent Student",
+    "organizer": "School of Information Systems, BINUS University",
+    "year": null,
+    "story": "Recognized among the **Top 5% of the most academically excellent students** at the School of Information Systems (SoIS), BINUS University, for outstanding academic performance and consistent commitment to academic excellence.",
+    "sort_order": 10
   }
 ]
