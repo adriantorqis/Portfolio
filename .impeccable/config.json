@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/AchievementDetail.tsx"
+        ],
+        "createdAt": "2026-12-01T09:03:15.816Z",
+        "reason": "user confirmed: dramatized per-win rank colors"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/AchievementList.tsx"
+        ],
+        "createdAt": "2026-12-01T09:03:15.833Z",
+        "reason": "user confirmed: dramatized per-win rank colors"
+      }
+    ]
+  }
+}
