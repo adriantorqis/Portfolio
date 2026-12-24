@@ -2,7 +2,7 @@
   "slug": "bacara",
   "title": "Bacara",
   "subtitle": "Adaptive Reading Companion",
-  "award": null,
+  "award": "2nd Place — InvoFest National UI/UX Competition",
   "description": "Bacara is an AI-powered assistive reading ecosystem designed to help children with **dyslexia** access and understand conventional learning materials more independently.\n\nThe concept combines **Computer Vision** and **OCR** to transform printed textbooks and worksheets into customizable digital reading experiences. Through adjustable typography, personalized text layouts, and **Text-to-Speech**, children can interact with written content in ways that accommodate their individual reading preferences.\n\nBeyond accessibility, the platform introduces an **interactive AI companion** that supports children throughout their reading journey. Through contextual reading assistance, educational mini-games, and a gamified progression system, the companion grows alongside the child — turning everyday reading into a more engaging experience.\n\nThe ecosystem also explores optional **Smart Glasses** integration, enabling hands-free text capture, voice interaction, and audio-assisted reading.",
   "tags": [
     "product design",
@@ -21,5 +21,5 @@
   "links": [],
   "tint": "#ff8f8f",
   "cover_focus": 0.285,
-  "sort_order": 12
+  "sort_order": 6
 }

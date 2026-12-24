@@ -14,6 +14,16 @@ import { Reveal } from "./Reveal";
 
 type Open = { project: Project; origin: DOMRect | null };
 
+// Keeps the small tiles in full rows whatever their number: on a 6-column
+// grid most take a third, and the first two or four take a half when the
+// count doesn't divide by three.
+function smallSpan(i: number, count: number) {
+  const tablet = count % 2 === 1 && i === count - 1 ? "sm:col-span-2" : "";
+  if (count === 1) return `${tablet} lg:col-span-6`;
+  const halves = [0, 4, 2][count % 3];
+  return `${tablet} ${i < halves ? "lg:col-span-3" : "lg:col-span-2"}`;
+}
+
 // Three sizes, decided by the content: the featured project is a scene,
 // award-winners are large tiles, everything else is a standard tile.
 export function Work({ projects, tools }: { projects: Project[]; tools: Tool[] }) {
@@ -48,9 +58,9 @@ export function Work({ projects, tools }: { projects: Project[]; tools: Tool[] }
           ))}
         </ul>
 
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:mt-5 md:gap-5 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:mt-5 md:gap-5 lg:grid-cols-6">
           {others.map((project, i) => (
-            <Reveal as="li" key={project.slug} delay={(i % 3) * 70}>
+            <Reveal as="li" key={project.slug} delay={(i % 3) * 70} className={smallSpan(i, others.length)}>
               <SmallTile project={project} onOpen={(origin) => setOpen({ project, origin })} />
             </Reveal>
           ))}
@@ -147,7 +157,7 @@ function SmallTile({ project, onOpen }: { project: Project; onOpen: (origin: DOM
       <div className="art">
         <CoverArt
           project={project}
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 640px) 50vw, 100vw"
           playTrigger="hover"
         />
       </div>
