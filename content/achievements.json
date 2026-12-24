@@ -24,8 +24,8 @@
     "rank": "1st",
     "title": "International Business Case Competition",
     "organizer": "BrandUI",
-    "year": null,
-    "story": "Won **1st Place** in the BrandUI International Business Case Competition.",
+    "year": 2026,
+    "story": "Won **1st Place** in the BrandUI International Business Case Competition with **OTO T.A.P**, a plan for PT Summit Oto Finance to help Gen Z check their credit, save for a down payment, and own their first vehicle. I worked on it with Natalia Jesslyn and Timothy Othniel.",
     "sort_order": 2
   },
   {
@@ -34,7 +34,7 @@
     "title": "National UI/UX Competition",
     "organizer": "Inception",
     "year": null,
-    "story": "Won **1st Place** in the Inception National UI/UX Competition.",
+    "story": "Won **1st Place** in the Inception National UI/UX Competition with **CIRQL**, an app that helps people repair, reuse, and responsibly recycle their devices instead of throwing them away.",
     "sort_order": 3
   },
   {
@@ -43,7 +43,7 @@
     "title": "National UI/UX Competition",
     "organizer": "Study2Challenge",
     "year": null,
-    "story": "Won **1st Place** in the Study2Challenge National UI/UX Competition.",
+    "story": "Won **1st Place** in the Study2Challenge National UI/UX Competition with **KIND**, an app that gives families caring for someone with dementia clearer information, monitoring, and support.",
     "sort_order": 4
   },
   {
@@ -70,9 +70,18 @@
     "rank": "3rd",
     "title": "National UI/UX Competition",
     "organizer": "GTNIC",
-    "year": null,
-    "story": "Placed **3rd** in the GTNIC National UI/UX Competition.",
+    "year": 2026,
+    "story": "Placed **3rd** in the GTNIC National UI/UX Competition with **Recovee**, an app that helps young people with diabetes or hypertension keep up with their medicine, their numbers, and their family's support.",
     "sort_order": 7
+  },
+  {
+    "slug": "fstival",
+    "rank": "3rd",
+    "title": "UI/UX Competition",
+    "organizer": "FSTIVAL 2.0",
+    "year": 2026,
+    "story": "Placed **3rd** in the FSTIVAL 2.0 UI/UX Competition with **Smiley***, a dental health app that gets kids brushing with a virtual tooth buddy and helps parents understand and act on school dental checks.",
+    "sort_order": 8
   },
   {
     "slug": "itechno",
@@ -83,7 +92,16 @@
     "context": "out of 90+ participants",
     "tone": "bronze",
     "story": "Finished **4th** out of **90+ participants** at iTechno with **KIND (Clear Insights for Confident Dementia Care)**, a caregiver-focused application designed to support families caring for people living with dementia through coordinated caregiving, AI-assisted care guidance, behavioral monitoring, and shared family responsibilities.",
-    "sort_order": 8
+    "sort_order": 9
+  },
+  {
+    "slug": "fes",
+    "rank": "Top 6",
+    "title": "Business Case Competition, Finalist",
+    "organizer": "Future Entrepreneurship Summit (FES UIN)",
+    "year": 2026,
+    "story": "Reached the **top 6** with **GOLD with ANTAM**, a plan to turn one-time gold buyers into long-term savers. I worked on it with Muhammad Faiz Zaldi, Patricia Julianti Sutanto, and Michaella Siman.",
+    "sort_order": 10
   },
   {
     "slug": "sokrates",
@@ -94,7 +112,7 @@
     "context": "out of 400 teams",
     "tone": "violet",
     "story": "Selected as one of **40 finalists** out of **400 teams** by developing **SIGAP**, an agentic AI solution designed to improve medicine procurement planning in Indonesian healthcare facilities. The solution integrates demand forecasting, procurement deviation detection, and root-cause diagnosis to identify potential drug shortages, supplier fulfilment issues, and excess inventory. By generating evidence-based corrective recommendations with pharmacist approval, SIGAP aims to improve procurement efficiency, reduce medicine wastage, and strengthen medicine availability.",
-    "sort_order": 9
+    "sort_order": 11
   },
   {
     "slug": "top-5-percent",
@@ -103,6 +121,6 @@
     "organizer": "School of Information Systems, BINUS University",
     "year": null,
     "story": "Recognized among the **Top 5% of the most academically excellent students** at the School of Information Systems (SoIS), BINUS University, for outstanding academic performance and consistent commitment to academic excellence.",
-    "sort_order": 10
+    "sort_order": 12
   }
 ]

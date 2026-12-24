@@ -2,20 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * Fades + rises content into view *every* time it enters the viewport, not
- * just the first time — scrolling back up replays the entrance, so each
- * section reads as somewhere you arrive at rather than a page you've already
- * spent.
- *
- * The two thresholds are deliberate hysteresis: it reveals once 15% is on
- * screen, but only resets after it has left completely. A single threshold
- * would flip back and forth while you hover the boundary.
- *
- * The hidden state lives in CSS (.reveal), and the reduced-motion media query
- * neutralises it — so this degrades to "always visible" both for users who
- * ask for less motion and if JS never runs at all.
- */
+// Rises into place the first time it's scrolled to, then never moves again.
+// The hidden state lives in CSS (.reveal); reduced motion and no-JS both
+// neutralise it, so content can't get trapped invisible.
 export function Reveal({
   children,
   delay = 0,
@@ -32,25 +21,17 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.dataset.visible = "true";
-      return;
-    }
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.intersectionRatio >= 0.15) {
-            el.dataset.visible = "true";
-          } else if (!entry.isIntersecting) {
-            el.dataset.visible = "false";
-          }
+      ([entry]) => {
+        // Also true when it's already above the viewport (a jump link or a
+        // restored scroll position went past it).
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          el.dataset.visible = "true";
+          observer.disconnect();
         }
       },
-      { threshold: [0, 0.15], rootMargin: "0px 0px -6% 0px" }
+      { rootMargin: "0px 0px -8% 0px" }
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   }, []);

@@ -30,19 +30,12 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <div className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-      <a
-        href={`mailto:${email}`}
-        className="link-underline inline-block break-all text-xl md:text-2xl"
-      >
+    <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <a href={`mailto:${email}`} className="btn min-w-0 break-all">
         {email}
       </a>
-      <button
-        type="button"
-        onClick={copy}
-        className="cursor-pointer text-sm text-muted transition-colors hover:text-ink"
-      >
-        {copied ? "Copied" : failed ? "Press ⌘C to copy" : "Copy"}
+      <button type="button" onClick={copy} className="btn btn-quiet min-w-[7.5rem]">
+        {copied ? "Copied" : failed ? "Couldn’t copy" : "Copy email"}
       </button>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied to clipboard" : ""}

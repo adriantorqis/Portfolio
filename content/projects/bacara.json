@@ -19,5 +19,7 @@
   "role": [],
   "tools": [],
   "links": [],
-  "sort_order": 7
+  "tint": "#ff8f8f",
+  "cover_focus": 0.285,
+  "sort_order": 12
 }

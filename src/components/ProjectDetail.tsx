@@ -1,134 +1,93 @@
 "use client";
 
-import { useRef } from "react";
+import { awardRank } from "@/lib/achievement-tone";
 import type { Project, Tool } from "@/lib/types";
-import { useModalDrawer } from "@/lib/useModalDrawer";
+import { CoverArt, tintWash } from "./CoverArt";
 import { Gallery } from "./Gallery";
-import { ProjectMedia } from "./ProjectMedia";
+import { Icon } from "./Icon";
+import { Medal } from "./Medal";
 import { RichText } from "./RichText";
+import { Sheet } from "./Sheet";
 import { ToolChip } from "./ToolBadge";
 
-// The card truncates its description to three lines, which until now was a
-// dead end — there was no way to read the rest of a project. This is that
-// "rest": full copy, every tag, and the cover at a size worth looking at.
 export function ProjectDetail({
   project,
+  origin,
   tools,
   onClose,
 }: {
   project: Project;
+  // The tile it was opened from, which it grows out of and returns to.
+  origin: DOMRect | null;
   // Every known tool, so a project's tool names can pick up their icons.
   tools: Tool[];
   onClose: () => void;
 }) {
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  useModalDrawer(panelRef, onClose);
-
-  const cover = project.cover_image_path;
-  const poster = project.cover_poster_path;
-  const file = project.file_path;
   const headingId = `project-detail-${project.slug}`;
+  const rank = awardRank(project.award);
+  const hasFacts = project.role.length || project.tools.length || project.tags.length;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      <button
-        type="button"
-        aria-label="Close project details"
-        onClick={onClose}
-        className="drawer-backdrop absolute inset-0 cursor-default bg-ink/25"
-      />
-
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        tabIndex={-1}
-        className="drawer-panel relative flex h-full w-full max-w-4xl flex-col overflow-y-auto bg-bg outline-none"
-      >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/90 px-6 py-4 backdrop-blur md:px-10">
-          <p className="eyebrow">Project</p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition-colors hover:border-ink"
-            aria-label="Close"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-
-        <div className="px-6 pb-16 pt-8 md:px-10">
-          {cover ? (
-            <div className="photo-frame aspect-[4/3] w-full">
-              <ProjectMedia
-                src={cover}
-                posterSrc={poster}
-                kind={project.cover_media_kind}
-                alt={project.title}
-                sizes="(min-width: 896px) 816px, 100vw"
-              />
-            </div>
-          ) : null}
-
-          {project.featured ? <p className="eyebrow mt-8">Featured</p> : null}
-
-          <h2 id={headingId} className="display mt-4 text-3xl md:text-5xl">
+    <Sheet variant="page" origin={origin} title={project.title} labelledBy={headingId} onClose={onClose}>
+      <div className="-mt-16 pb-10 pt-16 md:pb-14" style={tintWash(project, 42)}>
+        <div className="wrap pt-10 text-center md:pt-16">
+          <h2 id={headingId} className="display text-5xl md:text-7xl lg:text-[5.5rem]">
             {project.title}
           </h2>
-
           {project.subtitle ? (
-            <p className="mt-3 text-lg text-muted md:text-xl">{project.subtitle}</p>
+            <p className="mx-auto mt-3 max-w-2xl text-pretty text-xl text-ink/75 md:text-2xl">{project.subtitle}</p>
           ) : null}
-
-          {project.award ? (
-            <p className="mt-3 text-lg text-accent md:text-xl">{project.award}</p>
+          {project.award && rank ? (
+            <p className="mt-6 inline-flex items-center gap-3 text-left text-ink/80">
+              <Medal rank={rank} size={48} />
+              {project.award.replace(" — ", ", ")}
+            </p>
           ) : null}
-
-          {project.tags.length ? (
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <li key={tag} className="border border-line px-2.5 py-1 text-xs text-muted">
-                  {tag}
-                </li>
+          {project.link_url || project.file_path || project.links.length ? (
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5">
+              {project.link_url ? (
+                <a href={project.link_url} target="_blank" rel="noreferrer" className="btn">
+                  Open the Figma prototype <Icon name="out" />
+                </a>
+              ) : null}
+              {project.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="btn btn-quiet">
+                  {l.label} <Icon name="out" />
+                </a>
               ))}
-            </ul>
+              {project.file_path ? (
+                <a href={project.file_path} target="_blank" rel="noreferrer" className="btn btn-quiet">
+                  Download file <Icon name="down" />
+                </a>
+              ) : null}
+            </div>
           ) : null}
+        </div>
+      </div>
+      <div className="mx-auto max-w-6xl overflow-hidden lg:rounded-b-[1.75rem]">
+        <CoverArt project={project} sizes="(min-width: 1152px) 1152px, 100vw" />
+      </div>
 
-          <div className="mt-10 grid gap-10 md:grid-cols-[1fr_15rem]">
-            {project.description ? (
-              <RichText source={project.description} />            ) : (
-              <div />
-            )}
+      <div className="wrap py-16 md:py-24">
+        <div className={hasFacts ? "grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16" : ""}>
+          <RichText source={project.description} className="max-w-[42rem] md:text-lg" />
 
-            <dl className="space-y-7 text-sm">
+          {hasFacts ? (
+            <dl className="space-y-7 self-start text-[0.9375rem] md:sticky md:top-24">
               {project.role.length ? (
                 <div>
-                  <dt className="eyebrow">Role</dt>
+                  <dt className="font-semibold">Role</dt>
                   {project.role.map((r) => (
-                    <dd key={r} className="mt-2 text-ink">
+                    <dd key={r} className="mt-1 text-muted">
                       {r}
                     </dd>
                   ))}
                 </div>
               ) : null}
-
               {project.tools.length ? (
                 <div>
-                  <dt className="eyebrow">Tools</dt>
-                  <dd className="mt-3 flex flex-wrap gap-2">
+                  <dt className="font-semibold">Tools</dt>
+                  <dd className="mt-2.5 flex flex-wrap gap-2">
                     {project.tools.map((name) => (
                       <ToolChip
                         key={name}
@@ -145,53 +104,25 @@ export function ProjectDetail({
                   </dd>
                 </div>
               ) : null}
-
-              {project.link_url || file || project.links.length ? (
+              {project.tags.length ? (
                 <div>
-                  <dt className="eyebrow">Links</dt>
-                  <dd className="mt-2 flex flex-col items-start gap-2">
-                    {project.link_url ? (
-                      <a
-                        href={project.link_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link-underline"
-                      >
-                        Figma prototype ↗
-                      </a>
-                    ) : null}
-                    {project.links.map((l) => (
-                      <a
-                        key={l.url}
-                        href={l.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link-underline"
-                      >
-                        {l.label} ↗
-                      </a>
-                    ))}
-                    {file ? (
-                      <a href={file} target="_blank" rel="noreferrer" className="link-underline">
-                        Download file ↓
-                      </a>
-                    ) : null}
-                  </dd>
+                  <dt className="font-semibold">Focus</dt>
+                  <dd className="mt-1 text-muted first-letter:uppercase">{project.tags.join(", ")}</dd>
                 </div>
               ) : null}
             </dl>
-          </div>
-
-          {project.gallery.length ? (
-            <div className="mt-14 border-t border-line pt-8">
-              <p className="eyebrow">Inside the project</p>
-              <div className="mt-5">
-                <Gallery photos={project.gallery} rowHeight={220} />
-              </div>
-            </div>
           ) : null}
         </div>
+
+        {project.gallery.length ? (
+          <div className="mt-20 md:mt-28">
+            <h3 className="display text-3xl md:text-4xl">Inside the project</h3>
+            <div className="mt-8">
+              <Gallery photos={project.gallery} rowHeight={300} />
+            </div>
+          </div>
+        ) : null}
       </div>
-    </div>
+    </Sheet>
   );
 }

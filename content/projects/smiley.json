@@ -1,0 +1,26 @@
+{
+  "slug": "smiley",
+  "title": "Smiley*",
+  "subtitle": "Bringing better smiles to every family.",
+  "award": "3rd Place — FSTIVAL 2.0 UI/UX Competition 2026",
+  "description": "Smiley* is a dental health app for families with kids in primary school. Kids brush for two minutes with Smiley, a tooth they look after like a pet. Parents get told what a school dental check actually means, and what to do next.\n\n## The problem\n\nSchools in Indonesia already check children's teeth, but the results come home full of medical terms. We surveyed 53 parents in Jakarta and interviewed parents and a public clinic dentist. Night brushing gets skipped, results get ignored, and most families only see a dentist once something hurts.\n\n## What we designed\n\n- **Smile Buddy:** a two-minute brushing session split into four zones, with a virtual pet and small rewards.\n- **Cek Senyum:** three photos of the teeth, a first AI screening, and a dentist who reviews it.\n- **My Family Dentist:** school check results in everyday language, with a button to book a clinic through BPJS.\n- **Learn & Grow:** short lessons and videos kids can finish on their own.\n- **Partner dashboard:** clinics and the health office can see who still needs follow-up.\n\n## What testing changed\n\nParents told us they didn't understand terms like \"karies media\", so we rewrote the results page in plain words. Kids only brushed their front teeth, so we split the timer into zones. Our usability score (SUS) went from **72.46 to 87.33** in the second round.",
+  "tags": [
+    "product design",
+    "ui/ux",
+    "healthtech",
+    "mobile app"
+  ],
+  "featured": false,
+  "link_url": "https://www.figma.com/proto/tqTkUQjwJdzQR8yYQcQQTk/Soto-Betawi-Tasikmalaya---FESTIVAL-2.0?node-id=364-10379&t=1YbeWM2qLnpddpwJ-1",
+  "file_path": null,
+  "cover_image_path": "/media/projects/smiley/cover.webp",
+  "cover_media_kind": "image",
+  "cover_poster_path": null,
+  "role": [],
+  "tools": [
+    "Figma"
+  ],
+  "links": [],
+  "tint": "#2fb3aa",
+  "sort_order": 6
+}

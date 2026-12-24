@@ -58,6 +58,7 @@ email, socials, hero portrait, résumé:
 ```json
 {
   "headline": "Adrian",
+  "tagline": "The one line in the opening.",
   "bio": "First paragraph.\n\nSecond paragraph.",
   "story": "The \"off the clock\" section.",
   "now_status": "What you're heads-down on right now.",
@@ -69,9 +70,8 @@ email, socials, hero portrait, résumé:
 }
 ```
 
-An empty `""` for `bio`/`story`/`now_status` shows a friendly placeholder
-on the live site rather than a blank section — you don't need to delete
-sections you haven't written yet.
+`**bold**` words in `bio` show in blue. Leave `story` or `now_status` as `""`
+and they simply don't appear.
 
 ## Add a testimonial
 
@@ -95,8 +95,8 @@ from a few prompts — ask for that if you want it.
 
 ## Achievements
 
-`content/achievements.json` is an array — each entry is a row in the
-"Achievements & Competitions" section, and clicking it opens its story:
+`content/achievements.json` is an array. Every `"1st"` gets a gold medal tile;
+everything else goes in the list below them. Clicking one opens its story:
 
 ```json
 { "slug": "ittoday", "rank": "1st", "title": "UI/UX Competition", "organizer": "ITTODAY", "year": 2026, "story": "Paragraph with a **highlight**.\n\nSecond paragraph.", "sort_order": 1 }
@@ -105,7 +105,7 @@ from a few prompts — ask for that if you want it.
 Photo proof: drop any images in `public/media/achievements/<slug>/` — no JSON
 entry needed. The layout adapts to however many are in the folder (1 photo is
 full width, 3 is one big + two, more wrap into balanced rows), and each file
-name becomes its hover caption. Optional `"tone"`: `gold`, `silver`, `bronze`,
+name becomes its caption. Optional `"tone"`: `gold`, `silver`, `bronze`,
 `teal` or `violet` overrides the colour derived from the rank.
 
 ## Certifications
@@ -120,6 +120,36 @@ The title, issuer and badge image are read from each Credly page when the site
 builds, so adding one is pasting a link and pushing. (If Credly can't be
 reached during a build, that card falls back to a plain link.)
 
+## Before you push new photos
+
+```bash
+npm run optimize
+```
+
+Shrinks everything in `public/media` to web size, converts iPhone HEIC photos
+(which browsers can't show), removes location data, and fixes any paths in the
+JSON that changed. Files it has already handled are skipped. It replaces the
+files in that folder, so keep full-size originals somewhere else.
+
+## How projects are laid out
+
+The `"featured": true` project gets the full-screen scene, projects with an
+`award` get large tiles, and the rest get small ones. The medal takes its
+text from the start of `award` (`1st Place — …`, `Top 6 Finalist — …`). Optional look settings:
+
+```json
+"tint": "#5b8cff",
+"cover_focus": 0.4,
+"scene": [{ "image": "/media/projects/kind/phones/1-moments.webp", "label": "Kindred moments" }]
+```
+
+- `tint` is the project's colour, washed across its tile and case study.
+- `cover_focus` crops the top off the cover, for covers with a title baked in.
+  `0.4` means the artwork starts 40% of the way down. Leave it out to show the
+  whole cover.
+- `scene` is for the featured project: transparent phone images that rise as
+  you scroll. Without it the cover is used.
+
 ## Project screenshots & case-study details
 
 Drop any screenshots, flows or composites into
@@ -127,7 +157,7 @@ Drop any screenshots, flows or composites into
 project is opened they're laid out automatically: every image keeps its real
 shape, each row is one height and spans the full width, and clicking an image
 opens it full-screen (← / → to browse). Order is by filename (prefix `01-`,
-`02-` to control it); a real filename becomes the hover caption.
+`02-` to control it); a real filename becomes the caption.
 
 Optional fields in each `content/projects/<slug>.json`:
 
@@ -146,8 +176,9 @@ up; without one a monogram tile is shown. Project `tools` reuse these logos.
 
 ## Experiences
 
-`content/experiences.json` — one entry per role. Rows are grouped by
-`category`, and clicking a row opens its story and photos:
+`content/experiences.json` — one entry per role, grouped by
+`category`. A category with 5 or more entries becomes a feature: the first entry
+leads and the rest are cards to swipe through. Clicking one opens its story:
 
 ```json
 {
@@ -165,8 +196,8 @@ up; without one a monogram tile is shown. Project `tools` reuse these logos.
 }
 ```
 
-Photos go in `public/media/experiences/<slug>/` and appear beside the text
-(same auto layout as project screenshots).
+Photos go in `public/media/experiences/<slug>/`. The first one also appears on
+the card.
 
 ## Long descriptions
 

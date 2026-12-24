@@ -20,8 +20,7 @@ export default function GlobalError({
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
-      <p className="eyebrow">Something went wrong</p>
-      <h1 className="display mt-6 text-3xl md:text-4xl">
+      <h1 className="display text-3xl md:text-4xl">
         That didn&rsquo;t go through.
       </h1>
       <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -30,7 +29,7 @@ export default function GlobalError({
       <button
         type="button"
         onClick={reset}
-        className="mt-8 cursor-pointer border border-ink px-4 py-2 text-sm transition-colors hover:bg-ink hover:text-bg"
+        className="btn mt-8"
       >
         Try again
       </button>

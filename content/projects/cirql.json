@@ -1,7 +1,7 @@
 {
   "slug": "cirql",
   "title": "CIRQL",
-  "award": null,
+  "award": "1st Place — Inception National UI/UX Competition",
   "description": "CIRQL is a sustainability-focused digital platform designed to transform how people understand, use, and dispose of electronic devices. Built around the principles of a circular economy, CIRQL aims to reduce electronic waste (e-waste) by helping users make more responsible decisions throughout the lifecycle of their devices, from ownership and maintenance to repair, reuse, and responsible recycling.",
   "tags": [
     "product design",
@@ -12,7 +12,7 @@
   "featured": false,
   "link_url": "https://www.figma.com/proto/2wZuylG4StN2qysoGERJFc/Inception?node-id=230-57&t=IP0ab83suklyGqaa-1",
   "file_path": null,
-  "cover_image_path": "/media/projects/cirql/cover.png",
+  "cover_image_path": "/media/projects/cirql/cover.webp",
   "cover_media_kind": "image",
   "cover_poster_path": null,
   "role": [],
@@ -20,5 +20,8 @@
     "Figma"
   ],
   "links": [],
-  "sort_order": 5
+  "subtitle": "Keep tech in circulation.",
+  "tint": "#cfee3f",
+  "cover_focus": 0.35,
+  "sort_order": 4
 }

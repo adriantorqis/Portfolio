@@ -12,7 +12,7 @@
   "featured": false,
   "link_url": "https://www.figma.com/proto/9pIdrNuu1nGMQpwW3WnQeJ/Triple-Asyiap?node-id=648-830&p=f&t=EfgGHa5JF4ei7kJZ-1&scaling=scale-down&content-scaling=fixed&page-id=647%3A828&starting-point-node-id=1075%3A3759&show-proto-sidebar=1",
   "file_path": null,
-  "cover_image_path": "/media/projects/nurture/cover.png",
+  "cover_image_path": "/media/projects/nurture/cover.webp",
   "cover_media_kind": "image",
   "cover_poster_path": null,
   "role": [],
@@ -20,5 +20,8 @@
     "Figma"
   ],
   "links": [],
-  "sort_order": 2
+  "subtitle": "Caring for us, growing together.",
+  "tint": "#ff7ee2",
+  "cover_focus": 0.42,
+  "sort_order": 1
 }

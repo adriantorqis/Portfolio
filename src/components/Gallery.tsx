@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { SPRING, useCalm } from "@/lib/motion";
 import type { Photo } from "@/lib/types";
+import { Icon } from "./Icon";
 
 // A justified gallery: every image keeps its real shape, images in a row
-// share one height, and each row spans the full width — whatever mix of
+// share one height, and each row spans the full width, whatever mix of
 // wide composites, phone screenshots and photos is in the folder.
 //
 // Pure CSS, no measuring: each item's flex-grow AND flex-basis are
@@ -13,9 +17,6 @@ import type { Photo } from "@/lib/types";
 // width every item grows by the same factor and the heights stay equal.
 // The trailing filler soaks up the leftover space on the last row so a
 // lone final image isn't blown up to full width.
-//
-// Clicking an image opens it full-screen (← / → to step through, Esc to
-// close).
 export function Gallery({
   photos,
   rowHeight = 240,
@@ -30,7 +31,7 @@ export function Gallery({
   return (
     <>
       <div
-        className="gallery flex flex-wrap gap-2.5"
+        className="gallery flex flex-wrap gap-3"
         style={{ "--row-h-desktop": `${rowHeight}px` } as React.CSSProperties}
       >
         {photos.map((photo, i) => {
@@ -41,7 +42,7 @@ export function Gallery({
               type="button"
               onClick={() => setOpen(i)}
               aria-label={photo.caption ? `View ${photo.caption}` : `View image ${i + 1}`}
-              className="group/photo photo-frame relative min-w-0 max-w-full cursor-zoom-in rounded-lg"
+              className="group/photo relative min-w-0 max-w-full cursor-zoom-in overflow-hidden rounded-2xl bg-surface"
               style={{
                 flexGrow: ratio,
                 flexBasis: `calc(var(--row-h) * ${ratio})`,
@@ -52,119 +53,150 @@ export function Gallery({
                 src={photo.src}
                 alt={photo.caption}
                 fill
-                sizes="(min-width: 1024px) 900px, 100vw"
+                sizes={`(min-width: 640px) ${Math.round(rowHeight * ratio * 1.4)}px, 100vw`}
                 draggable={false}
+                className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/photo:scale-[1.025]"
               />
-              {photo.caption ? (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent px-3 pb-2 pt-8 text-center text-xs text-bg opacity-0 transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100">
-                  {photo.caption}
-                </span>
-              ) : null}
             </button>
           );
         })}
         <span aria-hidden="true" className="h-0" style={{ flexGrow: 1000 }} />
       </div>
 
-      {open !== null ? (
-        <Lightbox photos={photos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />
-      ) : null}
+      <Lightbox photos={photos} index={open} onIndex={setOpen} />
     </>
   );
 }
 
-function Lightbox({
+export function Lightbox({
   photos,
   index,
   onIndex,
-  onClose,
+}: {
+  photos: Photo[];
+  // null = closed
+  index: number | null;
+  onIndex: (i: number | null) => void;
+}) {
+  // Mounted only after the first open, so nothing touches document on the server.
+  const [used, setUsed] = useState(false);
+  if (index !== null && !used) setUsed(true);
+  if (!used) return null;
+  return createPortal(
+    <AnimatePresence>
+      {index !== null ? <LightboxView key="lightbox" photos={photos} index={index} onIndex={onIndex} /> : null}
+    </AnimatePresence>,
+    document.body
+  );
+}
+
+function LightboxView({
+  photos,
+  index,
+  onIndex,
 }: {
   photos: Photo[];
   index: number;
-  onIndex: (i: number) => void;
-  onClose: () => void;
+  onIndex: (i: number | null) => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const calm = useCalm();
   const photo = photos[index];
+  const many = photos.length > 1;
   const step = useCallback(
     (dir: 1 | -1) => onIndex((index + dir + photos.length) % photos.length),
     [index, onIndex, photos.length]
   );
 
   useEffect(() => {
-    // Capture phase on window runs before the drawer's own document-level
-    // Escape handler; stopping it here means Esc closes only the lightbox,
-    // not the panel underneath.
+    // Capture phase on window runs before a sheet's own document-level
+    // handlers, so Esc closes only the lightbox and Tab stays inside it.
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowRight") step(1);
-      else if (e.key === "ArrowLeft") step(-1);
-      else return;
+      if (e.key === "Escape") onIndex(null);
+      else if (many && e.key === "ArrowRight") step(1);
+      else if (many && e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Tab") {
+        const buttons = [...(ref.current?.querySelectorAll<HTMLElement>("button") ?? [])];
+        const at = buttons.indexOf(document.activeElement as HTMLElement);
+        buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus();
+      } else return;
       e.preventDefault();
       e.stopPropagation();
     }
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose, step]);
+  }, [onIndex, step, many]);
+
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    ref.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = overflow;
+      before?.focus?.({ preventScroll: true });
+    };
+  }, []);
 
   return (
-    <div
+    <motion.div
+      ref={ref}
       role="dialog"
       aria-modal="true"
       aria-label={photo.caption || "Image viewer"}
-      className="drawer-backdrop fixed inset-0 z-[70] flex flex-col bg-ink/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex flex-col bg-white/90 backdrop-blur-2xl"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
     >
-      <div className="flex items-center justify-between px-5 py-4 text-sm text-bg/70">
-        <span>
-          {index + 1} / {photos.length}
-          {photo.caption ? <span className="ml-3 text-bg">{photo.caption}</span> : null}
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close image"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-bg/25 text-bg transition-colors hover:border-bg"
-        >
-          ✕
+      <div className="flex items-center justify-between gap-4 px-5 py-3">
+        <p aria-live="polite" className="min-w-0 truncate text-[0.9375rem]">
+          {photo.caption}
+          {many ? (
+            <span className="ml-3 tabular-nums text-muted">
+              {index + 1} of {photos.length}
+            </span>
+          ) : null}
+        </p>
+        <button type="button" onClick={() => onIndex(null)} aria-label="Close image" className="icon-btn">
+          <Icon name="close" />
         </button>
       </div>
 
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close image"
-        className="relative mx-4 mb-4 flex-1 cursor-zoom-out md:mx-20"
+      <motion.div
+        key={photo.src}
+        className="relative mx-4 min-h-0 flex-1 touch-none md:mx-20"
+        initial={calm ? false : { scale: 0.95, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={SPRING}
+        drag={many ? "x" : "y"}
+        dragSnapToOrigin
+        dragElastic={0.6}
+        dragConstraints={{ top: 0, bottom: 0, left: 0, right: 0 }}
+        onDragEnd={(_, { offset, velocity }) => {
+          if (!many) {
+            if (Math.abs(offset.y) > 100) onIndex(null);
+          } else if (Math.abs(offset.x) > 70 || Math.abs(velocity.x) > 500) {
+            step(offset.x < 0 ? 1 : -1);
+          }
+        }}
       >
-        <Image
-          src={photo.src}
-          alt={photo.caption}
-          fill
-          sizes="100vw"
-          className="object-contain"
-          draggable={false}
-        />
-      </button>
+        <Image src={photo.src} alt={photo.caption} fill sizes="100vw" className="object-contain" draggable={false} />
+      </motion.div>
 
-      {photos.length > 1 ? (
-        <>
-          <NavButton side="left" onClick={() => step(-1)} />
-          <NavButton side="right" onClick={() => step(1)} />
-        </>
-      ) : null}
-    </div>
-  );
-}
-
-function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={side === "left" ? "Previous image" : "Next image"}
-      className={`absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-bg/90 text-ink transition-transform hover:scale-105 ${
-        side === "left" ? "left-4" : "right-4"
-      }`}
-    >
-      {side === "left" ? "←" : "→"}
-    </button>
+      <div className="flex h-20 items-center justify-center gap-3">
+        {many ? (
+          <>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="icon-btn">
+              <Icon name="left" />
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Next image" className="icon-btn">
+              <Icon name="right" />
+            </button>
+          </>
+        ) : null}
+      </div>
+    </motion.div>
   );
 }

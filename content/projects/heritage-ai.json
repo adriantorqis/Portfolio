@@ -1,0 +1,26 @@
+{
+  "slug": "heritage-ai",
+  "title": "Heritage AI",
+  "subtitle": "One marketing workspace, from brief to published post.",
+  "award": null,
+  "description": "My minor project at BINUS, built around a real company: PT Heritage, part of the Jodamo Group. One small marketing team runs content for the Heritage Factory Outlets and the villas at Taman Wisata Bougainville. They already used AI, but the work around it was messy.\n\n## The problem\n\nWe interviewed their Head of Marketing. A single post passed through about five separate tools, good prompts were never saved, and nobody knew if a visual worked until after it was published. The problem was the process around the AI, not the AI itself.\n\n## What we designed\n\n- **Briefs and tasks** that stay attached to the content from start to finish.\n- **Explore and Prompt Library:** save a reference photo, turn it into a prompt, and score that prompt before using it.\n- **Content production** for visuals, captions, and headlines in each platform's format.\n- **Influencer portal** on mobile for briefs, uploads, and revision notes.\n- **Dashboard and monthly report** across Instagram, TikTok, and Google Ads.\n\nAI helps at four points in the workflow, and a person still approves every post. The team designed the full system too: 15 use cases, a 16-table database, process flows, and a high-fidelity prototype. The numbers shown on the screens are sample data.",
+  "tags": [
+    "system analysis & design",
+    "ui/ux",
+    "ai",
+    "web app"
+  ],
+  "featured": false,
+  "link_url": null,
+  "file_path": null,
+  "cover_image_path": "/media/projects/heritage-ai/cover.webp",
+  "cover_media_kind": "image",
+  "cover_poster_path": null,
+  "role": [],
+  "tools": [
+    "Figma"
+  ],
+  "links": [],
+  "tint": "#5b7cff",
+  "sort_order": 10
+}

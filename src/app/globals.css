@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* warm paper neutrals — the whole system is built on these, not on color */
-  --color-bg: #faf9f6;
-  --color-surface: #f2f0ea;
-  --color-ink: #1b1a17;
-  --color-muted: #77736a;
-  --color-line: #e4e0d8;
-  /* the single accent. used for small marks only — a rule, a hover, a dot.
-     never as a section fill. */
-  --color-accent: #8a6a4f;
-  /* inverted section (used exactly once, for contrast) */
-  --color-ink-bg: #161512;
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #d2d2d7;
+  /* Interactive things only: links, buttons, focus. */
+  --color-accent: #0066cc;
+  --color-action: #0071e3;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 3.25rem;
 }
 
 @theme inline {
@@ -21,7 +21,7 @@
   --color-muted: var(--color-muted);
   --color-line: var(--color-line);
   --color-accent: var(--color-accent);
-  --color-ink-bg: var(--color-ink-bg);
+  --color-action: var(--color-action);
 
   --font-display: var(--font-jakarta);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
@@ -29,297 +29,317 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  scrollbar-gutter: stable;
+  scrollbar-color: #b4b4ba transparent;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-synthesis-weight: none;
+  font-size: 1.0625rem;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
-  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-action) 24%, transparent);
 }
 
-/* Display type: Plus Jakarta Sans at a medium weight with tighter tracking,
-   so large headings read crisp rather than loose. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-action) 70%, white);
+  outline-offset: 3px;
+}
+
+/* Dialogs take focus only so keyboards and screen readers start inside them. */
+[role="dialog"]:focus-visible {
+  outline: none;
+}
+
 .display {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
 }
 
-/* Small all-caps meta label — the one recurring "system" element */
-.eyebrow {
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-/* Quiet underline that grows in on hover, instead of a hard border */
-.link-underline {
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
-  padding-bottom: 2px;
-}
-.link-underline:hover {
-  background-size: 100% 1px;
-}
-
-/* Photo frame — neutral, no color treatment */
-.photo-frame {
-  position: relative;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-.photo-frame :is(img, video) {
-  display: block;
+/* Every section shares one content width and one gutter. */
+.wrap {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
 }
 
-/* Empty-state fill for "no photo yet" — a whisper, not a barber pole */
-.placeholder-fill {
-  background-color: var(--color-surface);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--color-muted) 22%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 6px 6px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background: var(--color-action);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.4s var(--ease-out-expo);
+}
+.btn:hover {
+  background: #0077ed;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-quiet {
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+}
+.btn-quiet:hover {
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
-/* Scroll reveal — the only motion in the system. Falls back to fully
-   visible if JS never runs, so content is never trapped invisible. */
+.link {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  text-decoration-line: underline;
+}
+
+/* Round icon button: close, previous, next. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.25s ease, opacity 0.25s ease, transform 0.4s var(--ease-out-expo);
+}
+.icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-ink) 13%, transparent);
+}
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The "+" in a tile's corner; not a control itself, the whole tile is.
+   Layered so utilities can hide it on small screens. */
+@layer components {
+  .plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+}
+.tile:hover .plus {
+  transform: rotate(90deg);
+}
+
+/* Arrives once, then stays put. Opacity and transform only, so it runs on
+   the compositor and never competes with scrolling. */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  filter: blur(5px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.6, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1),
-    filter 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
-  will-change: opacity, transform, filter;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.9s var(--ease-out-expo);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
-/* Now that cards, tags, and the track itself are all keyboard-reachable,
-   there has to be a visible focus ring — the browser default is invisible
-   against this palette. :focus-visible so pointer users never see it. */
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+/* The opening plays from CSS alone, so it never waits for scripts to load. */
+.rise {
+  animation: rise 1.2s var(--ease-out-expo) both;
+}
+@keyframes rise {
+  from {
+    opacity: var(--rise-from, 0);
+    transform: translateY(var(--rise, 18px));
+  }
 }
 
-/* Project media tile. The card is the image: full-bleed, generously
-   rounded, sitting on a tinted panel so a loading or short cover never
-   shows a hole. Metadata lives *below* the tile, which is what keeps the
-   grid feeling like images first and text second.
-   The lift lives here on .tile; the entrance transform lives on the .reveal
-   wrapper further out, so the two never fight over `transform`. */
 .tile {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: var(--color-surface);
-  outline: 0 solid var(--color-ink);
-  outline-offset: 0;
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.45s ease, outline-width 0.35s ease, outline-offset 0.35s ease;
+  /* Safari drops the rounded clip on children mid-transform without this. */
+  isolation: isolate;
+  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
 }
-.tile :is(img, video) {
+/* Makes the whole tile the target while the real control stays a heading. */
+.tile-hit {
+  cursor: pointer;
+  text-align: inherit;
+}
+.tile-hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+.tile-hit:focus-visible {
+  outline: none;
+}
+.tile:has(.tile-hit:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--color-action) 70%, white);
+  outline-offset: 3px;
+}
+.tile .art {
+  transition: transform 0.9s var(--ease-out-expo);
+  transform-origin: 50% 100%;
+}
+@media (hover: hover) {
+  .tile:hover {
+    transform: scale(1.008);
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.22);
+  }
+  .tile:hover .art {
+    transform: scale(1.03);
+  }
+}
+.tile:active {
+  transform: scale(0.99);
+}
+
+.cover :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Pre-scaled so the hover push has somewhere to go without ever
-     revealing an edge inside the rounded clip. */
-  transform: scale(1.06);
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  object-position: 50% 100%;
 }
 
-/* focus-within keeps the keyboard path visually identical to the mouse one */
-.group:hover .tile,
-.group:focus-within .tile {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--color-ink) 60%, transparent);
-  outline-width: 2px;
-  outline-offset: 5px;
+/* Struck-metal medal. --hi/--lo come from the placement's tone; --sheen is a
+   registered angle so the light can sweep around the rim on hover. */
+@property --sheen {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 25deg;
 }
-.group:hover .tile :is(img, video),
-.group:focus-within .tile :is(img, video) {
-  transform: scale(1.13);
+.medal {
+  --rim: color-mix(in srgb, var(--lo) 80%, black);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--rim) 0deg 1.5deg, var(--hi) 1.5deg 3deg);
+  box-shadow: 0 0.12em 0.3em -0.05em color-mix(in srgb, var(--lo) 55%, transparent),
+    0 0.5em 0.9em -0.45em color-mix(in srgb, var(--lo) 75%, transparent);
+  transition: --sheen 1.1s var(--ease-out-expo);
 }
-
-/* "Academic & organizational activities" photo strip — a loose, scattered
-   scrapbook feel rather than a uniform card row. Each photo carries a
-   slight rotation and vertical offset (set per-card as --rot/--y custom
-   properties, see PhotoCarousel.tsx) that straightens out on hover. */
-.scrap-card {
-  transform: rotate(var(--rot, 0deg)) translateY(var(--y, 0px));
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
-  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-ink) 35%, transparent);
-}
-.scrap-card:hover,
-.scrap-card:focus,
-.scrap-card:focus-within {
-  transform: rotate(0deg) translateY(calc(var(--y, 0px) - 8px)) scale(1.035);
-  box-shadow: 0 20px 34px -18px color-mix(in srgb, var(--color-ink) 45%, transparent);
-}
-
-/* Filename-derived caption — hidden until the photo is hovered or
-   keyboard-focused (the card itself is tabbable, see PhotoCarousel.tsx),
-   so it reads as a context label rather than permanent clutter over the
-   photo. */
-.scrap-card .caption {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.scrap-card:hover .caption,
-.scrap-card:focus .caption,
-.scrap-card:focus-within .caption {
-  opacity: 1;
-  transform: none;
-}
-
-/* Thin scroll-position rule pinned to the top of the page. */
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 2px;
-  z-index: 60;
-  background: var(--color-accent);
-  transform-origin: 0 50%;
-  will-change: transform;
-}
-
-/* Project detail panel */
-.drawer-backdrop {
-  animation: drawer-fade 0.25s ease both;
-}
-.drawer-panel {
-  animation: drawer-slide 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  box-shadow: -1px 0 0 var(--color-line);
-}
-@keyframes drawer-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes drawer-slide {
-  from { opacity: 0; transform: translateX(18px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-  }
-  .link-underline {
-    transition: none;
-  }
-  .scroll-progress {
-    display: none;
-  }
-  .drawer-backdrop,
-  .drawer-panel {
-    animation: none;
-  }
-  .tile,
-  .tile :is(img, video) {
-    transition: none;
-  }
-  .group:hover .tile,
-  .group:focus-within .tile {
-    transform: none;
-    box-shadow: none;
-  }
-  .group:hover .tile :is(img, video),
-  .group:focus-within .tile :is(img, video) {
-    transform: scale(1.06);
-  }
-  .scrap-card {
-    transition: none;
-  }
-  .scrap-card:hover,
-  .scrap-card:focus,
-  .scrap-card:focus-within {
-    transform: rotate(var(--rot, 0deg)) translateY(var(--y, 0px));
-    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-ink) 35%, transparent);
-  }
-  .scrap-card .caption {
-    transition: none;
-  }
-}
-
-/* Achievements: a soft light that follows the pointer across the ledger.
-   --mx/--my are set by AchievementList; it fades in only while hovered. */
-.achievements-glow::before {
+.medal::before,
+.medal::after {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(138 106 79 / 0.1),
-    transparent 70%
+  border-radius: 50%;
+}
+.medal::before {
+  inset: 3%;
+  background: conic-gradient(
+    from var(--sheen),
+    var(--lo),
+    var(--hi) 12%,
+    #fffdf5 20%,
+    var(--hi) 28%,
+    var(--lo) 48%,
+    var(--hi) 62%,
+    #fffdf5 70%,
+    var(--hi) 78%,
+    var(--lo)
   );
 }
-.achievements-glow:hover::before {
-  opacity: 1;
+.medal::after {
+  inset: 12%;
+  background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--hi) 45%, white), var(--hi) 48%, color-mix(in srgb, var(--hi) 55%, var(--lo)));
+  box-shadow: inset 0 0.04em 0.1em color-mix(in srgb, var(--lo) 70%, transparent), 0 0.02em 0 rgb(255 255 255 / 0.7);
 }
-@media (prefers-reduced-motion: reduce) {
-  .achievements-glow::before {
-    display: none;
-  }
+.medal > span {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: color-mix(in srgb, var(--lo) 58%, black);
+  text-shadow: 0 0.025em 0 rgb(255 255 255 / 0.55);
 }
-
-/* Certificate cards: soft lift + accent outline on hover/focus. */
-.cert-card {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease,
-    box-shadow 0.5s ease;
-}
-.cert-card:hover,
-.cert-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: var(--color-accent);
-  box-shadow: 0 18px 40px -22px rgb(27 26 23 / 0.35);
-}
-@media (prefers-reduced-motion: reduce) {
-  .cert-card {
-    transition: none;
-  }
-  .cert-card:hover,
-  .cert-card:focus-visible {
-    transform: none;
-  }
+.tile:hover .medal {
+  --sheen: 205deg;
 }
 
-/* Gallery rows run shorter on phones so more than one image fits per row. */
+/* Horizontal shelves: native, momentum-scrolled, snapping. */
+.shelf {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
 .gallery {
   --row-h: calc(var(--row-h-desktop) * 0.55);
 }
 @media (min-width: 640px) {
   .gallery {
     --row-h: var(--row-h-desktop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  /* Anything Motion drives from scroll position or on entry. */
+  .fx {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .tile:hover,
+  .tile:hover .art,
+  .tile:hover .plus {
+    transform: none;
   }
 }

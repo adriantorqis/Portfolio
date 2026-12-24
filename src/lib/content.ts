@@ -38,6 +38,7 @@ export async function getProfile(): Promise<Profile> {
   const data = readJson<Partial<Profile>>("profile.json") ?? {};
   return {
     headline: data.headline ?? "",
+    tagline: data.tagline ?? "",
     bio: data.bio ?? "",
     story: data.story ?? "",
     now_status: data.now_status ?? "",
@@ -136,6 +137,9 @@ export async function getProjects(): Promise<Project[]> {
       role: data.role ?? [],
       tools: data.tools ?? [],
       links: (data.links ?? []).filter((l) => l?.label && l?.url),
+      tint: data.tint ?? null,
+      cover_focus: data.cover_focus ?? 0,
+      scene: data.scene ?? [],
       gallery: readPhotos(`projects/${data.slug}/gallery`),
     });
   }
@@ -199,7 +203,8 @@ function readPhotos(relDir: string): Photo[] {
       // render, not the raw buffer.
       const rotated = orientation !== undefined && orientation >= 5;
       photos.push({
-        src: `/media/${relDir}/${file}`,
+        // Encoded because filenames are captions, and captions can hold "%".
+        src: `/media/${relDir}/${encodeURIComponent(file)}`,
         width: rotated ? height : width,
         height: rotated ? width : height,
         caption: captionFromFilename(file),

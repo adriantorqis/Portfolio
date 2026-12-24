@@ -21,6 +21,14 @@ export type Project = {
   role: string[];
   tools: string[];
   links: ProjectLink[]; // extra links beyond link_url (demo video, deck…)
+  // The project's own colour, washed across the top of its tile.
+  tint: string | null;
+  // 0–1: how far down the cover the artwork starts. Covers exported with a
+  // title baked in get cropped to just the artwork, since the page sets the
+  // title itself.
+  cover_focus: number;
+  // Featured project only: transparent cut-outs for the scroll scene.
+  scene: { image: string; label: string }[];
   // Not in the JSON — every image in public/media/projects/<slug>/gallery/.
   gallery: Photo[];
 };
@@ -34,6 +42,7 @@ export type Resume = {
 
 export type Profile = {
   headline: string;
+  tagline: string;
   bio: string;
   story: string;
   now_status: string;

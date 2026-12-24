@@ -6,7 +6,7 @@ function Inline({ text }: { text: string }) {
       {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
         const m = part.match(/^\*\*([^*]+)\*\*$/);
         return m ? (
-          <strong key={i} className="font-medium text-ink">
+          <strong key={i} className="font-semibold text-ink">
             {m[1]}
           </strong>
         ) : (
@@ -23,7 +23,7 @@ export function RichText({ source, className = "" }: { source: string; className
       {parseBlocks(source).map((block, i) => {
         if (block.kind === "heading") {
           return (
-            <h3 key={i} className="eyebrow pt-4 text-ink">
+            <h3 key={i} className="display pt-6 text-2xl text-ink">
               {block.text}
             </h3>
           );
@@ -33,7 +33,7 @@ export function RichText({ source, className = "" }: { source: string; className
             <ul key={i} className="space-y-2.5">
               {block.items.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                  <span aria-hidden="true" className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/30" />
                   <span>
                     <Inline text={item} />
                   </span>

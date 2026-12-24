@@ -16,8 +16,7 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
-// Renders inside a `.photo-frame` wrapper (position:relative, overflow:hidden
-// — see globals.css), same as every other cover. Images/GIFs are simple —
+// Renders inside a `.cover` wrapper (see CoverArt.tsx and globals.css). Images/GIFs are simple —
 // hovering them is just the existing .tile zoom, nothing video-specific
 // happens, so "if not [a video], it stays as usual" is true by construction.
 // Video is the interesting case, and how it starts playing depends on where
@@ -105,7 +104,7 @@ export function ProjectMedia({
         unoptimized={kind === "gif"}
         sizes={sizes}
         draggable={false}
-        priority={priority}
+        preload={priority}
       />
     );
   }
@@ -137,7 +136,7 @@ export function ProjectMedia({
             setManualPlay(true);
           }}
           aria-label="Play preview"
-          className="absolute inset-0 flex items-center justify-center bg-ink/10 transition-colors hover:bg-ink/20"
+          className="absolute inset-0 flex items-center justify-center z-[3] bg-ink/10 transition-colors hover:bg-ink/20"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bg/90 text-ink">
             <PlayIcon />

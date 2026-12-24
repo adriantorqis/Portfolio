@@ -12,7 +12,7 @@
   "featured": false,
   "link_url": "https://www.figma.com/proto/DWXb97kbm3cJl1sSLQjieG/PRIMETIME?node-id=38-1248&p=f&t=3A7YyTLWwyJQmo2H-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=38%3A1248&show-proto-sidebar=1",
   "file_path": null,
-  "cover_image_path": "/media/projects/access-by-primetime/cover.png",
+  "cover_image_path": "/media/projects/access-by-primetime/cover.webp",
   "cover_media_kind": "image",
   "cover_poster_path": null,
   "role": [],
@@ -20,5 +20,8 @@
     "Figma"
   ],
   "links": [],
-  "sort_order": 1
+  "subtitle": "Know where you can go, and how to get there.",
+  "tint": "#6b95ff",
+  "cover_focus": 0.5,
+  "sort_order": 9
 }

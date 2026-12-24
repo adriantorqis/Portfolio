@@ -1,26 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-// Shared modal behaviour for the slide-in detail panels: Escape closes, Tab
-// stays inside the dialog, the page behind doesn't scroll, and focus goes to
-// the panel on open and back to whatever opened it on close.
+// Shared modal behaviour for the sheets: Escape closes, Tab stays inside the
+// dialog, the page behind doesn't scroll, and focus goes to the panel on open
+// and back to whatever opened it on close.
 export function useModalDrawer(
   panelRef: React.RefObject<HTMLElement | null>,
   onClose: () => void
 ) {
+  const close = useRef(onClose);
   useEffect(() => {
-    // Restore focus to whatever opened the panel when it closes — otherwise a
-    // keyboard user is dumped back at the top of the document.
+    close.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        onClose();
+        close.current();
         return;
       }
       if (e.key !== "Tab") return;
 
-      // Keep Tab inside the dialog; a modal that leaks focus to the page
-      // behind it is worse than no modal.
       const panel = panelRef.current;
       if (!panel) return;
       const focusable = panel.querySelectorAll<HTMLElement>(
@@ -29,7 +30,7 @@ export function useModalDrawer(
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -41,12 +42,14 @@ export function useModalDrawer(
     document.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panelRef.current?.focus();
+    // The panel is still mid-expansion; without preventScroll the browser
+    // yanks the page to it and the animation starts from the wrong place.
+    panelRef.current?.focus({ preventScroll: true });
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus?.();
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [onClose, panelRef]);
+  }, [panelRef]);
 }

@@ -1,8 +1,13 @@
-export function Footer() {
+export function Footer({ name }: { name: string }) {
   return (
-    <footer className="mt-auto border-t border-line px-6 py-10 md:px-12">
-      <div className="mx-auto max-w-5xl">
-        <span className="eyebrow">&copy; {new Date().getFullYear()}</span>
+    <footer className="bg-surface">
+      <div className="wrap flex justify-between border-t border-line py-6 text-sm text-muted">
+        <span>
+          &copy; {new Date().getFullYear()} {name}
+        </span>
+        <a href="#top" className="hover:text-ink">
+          Back to top
+        </a>
       </div>
     </footer>
   );

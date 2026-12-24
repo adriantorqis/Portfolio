@@ -35,8 +35,8 @@ export function ToolIcon({ tool, size = 44 }: { tool: Tool; size?: number }) {
 
 export function ToolChip({ tool }: { tool: Tool }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line py-1 pl-1.5 pr-3 text-xs text-ink">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface">
+    <span className="inline-flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3.5 text-sm text-ink">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
         <ToolIcon tool={tool} size={14} />
       </span>
       {tool.name}

@@ -1,0 +1,26 @@
+{
+  "slug": "recovee",
+  "title": "Recovee",
+  "subtitle": "Bringing HEART to every health journey.",
+  "award": "3rd Place — GTNIC National UI/UX Competition 2026",
+  "description": "Recovee helps Gen Z and Millennials living with type 2 diabetes or hypertension keep up with their treatment. It puts medication, blood sugar and blood pressure, doctor consultations, and family support in one app, with a small companion called Mochi whose mood follows your health.\n\n## The problem\n\nBoth conditions are showing up in younger people, who often feel fine and stop taking their medicine. Reminders alone don't fix that. Our interviews pointed to busy routines, confusing numbers, and nobody noticing when things slip.\n\n## What we designed\n\nWe built it around five parts that spell HEART:\n\n- **Holistic health:** live glucose and blood pressure from connected devices, and an SOS flow that double-checks a dangerous reading before calling for help.\n- **Effective medication:** log a dose by tapping an NFC sticker on the bottle, and see stock before it runs out.\n- **AI-assisted education:** ask Mochi whether a medicine is safe for you, with sources, then go straight to a doctor when it matters.\n- **Routine building:** Mochi gets sleepy when you miss a dose and recovers when you're back on track.\n- **Together in care:** family sees only what you allow, and hears about it if doses are missed.\n\n## What testing changed\n\nThe first Today page had too many cards of the same size, so people didn't know where to look. After we redesigned it, average task time dropped from **2m 05s to 1m 12s**, misclicks went from 19% to 5%, and the usability score (SUS) rose from **74.5 to 84.0**.",
+  "tags": [
+    "product design",
+    "ui/ux",
+    "healthtech",
+    "mobile app"
+  ],
+  "featured": false,
+  "link_url": "https://www.figma.com/proto/99xJpu1kt6vglWa7UVPEVK/The-Spectaculars--Copy-?node-id=1321-29945&page-id=1194%3A2153&starting-point-node-id=1321%3A29945&scaling=scale-down&content-scaling=fixed",
+  "file_path": null,
+  "cover_image_path": "/media/projects/recovee/cover.webp",
+  "cover_media_kind": "image",
+  "cover_poster_path": null,
+  "role": [],
+  "tools": [
+    "Figma"
+  ],
+  "links": [],
+  "tint": "#4fc389",
+  "sort_order": 7
+}
