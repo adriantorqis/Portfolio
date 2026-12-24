@@ -3,7 +3,7 @@
   "title": "OTO T.A.P",
   "subtitle": "Save first, own next.",
   "award": "1st Place — BrandUI International Business Case Competition 2026",
-  "description": "Our winning case for PT Summit Oto Finance (SOF), a company that finances motorbikes and cars. The question was how SOF could find new growth. Our answer was Gen Z, reached about a year before they ever walk into a dealer.\n\n## What we found\n\nWe surveyed 82 people aged 18 to 23. **74.4%** want a vehicle within two years, but **54.9%** have saved nothing for one. Many don't know what their credit record says until a lender rejects them, and SOF only meets them at that point.\n\n## The idea\n\nOTO T.A.P is a mini app inside Jenius that takes someone from checking, to saving, to owning:\n\n- **Cari Tahu Dulu:** a free credit check-up with a readiness score, clear reasons, and a plan to fix it.\n- **Ayo Nabung:** the down payment saves itself every payday, and each on-time month builds a Saving Score.\n- **Pakai Langsung:** that saving record becomes the approval, with one all-in price and an instalment under 30% of income.\n\n## The numbers\n\nWe projected a Rp3.7bn build that pays back in about 1.1 years, with an NPV of Rp171bn and an IRR of 82.3%. These come from our own financial model for the case.\n\nMade with Natalia Jesslyn and Timothy Othniel.",
+  "description": "Our winning case for PT Summit Oto Finance (SOF), a company that finances motorbikes and cars. The question was how SOF could find new growth. Our answer was Gen Z, reached about a year before they ever walk into a dealer.\n\n## What we found\n\nWe surveyed 82 people aged 18 to 23. **74.4%** want a vehicle within two years, but **54.9%** have saved nothing for one. Many don't know what their credit record says until a lender rejects them, and SOF only meets them at that point.\n\n## The idea\n\nOTO T.A.P is a mini app inside Jenius that takes someone from checking, to saving, to owning:\n\n- **Cari Tahu Dulu:** a free credit check-up with a readiness score, clear reasons, and a plan to fix it.\n- **Ayo Nabung:** the down payment saves itself every payday, and each on-time month builds a Saving Score.\n- **Pakai Langsung:** that saving record becomes the approval, with one all-in price and an instalment under 30% of income.\n\n## The numbers\n\nWe projected a Rp3.7bn build that pays back in about 1.1 years, with an NPV of Rp171bn and an IRR of 82.3%. These come from our own financial model for the case.",
   "tags": [
     "business case",
     "strategy",
@@ -22,5 +22,52 @@
   ],
   "links": [],
   "tint": "#3f6fe0",
+  "highlights": [
+    {
+      "value": "82",
+      "label": "Gen Z respondents, with six hypotheses tested"
+    },
+    {
+      "value": "Rp171bn",
+      "label": "projected net present value"
+    },
+    {
+      "value": "1.1 yrs",
+      "label": "projected payback"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Business case",
+      "detail": "A full proposal and pitch deck for PT Summit Oto Finance."
+    },
+    {
+      "title": "Market research",
+      "detail": "An 82-person survey with statistical tests. Five of our six hypotheses held."
+    },
+    {
+      "title": "Financial model",
+      "detail": "Income statement, cash flow, and payback through 2031."
+    },
+    {
+      "title": "Clickable prototype",
+      "detail": "The whole journey inside Jenius, from credit check to first ride."
+    },
+    {
+      "title": "Rollout and risk plan",
+      "detail": "A timeline and a scored risk register."
+    }
+  ],
+  "skills": [
+    "Business strategy",
+    "Financial modelling",
+    "Market research",
+    "Statistics",
+    "Pitching"
+  ],
+  "team": [
+    "Natalia Jesslyn",
+    "Timothy Othniel"
+  ],
   "sort_order": 3
 }

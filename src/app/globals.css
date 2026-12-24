@@ -291,6 +291,36 @@ body {
   color: color-mix(in srgb, var(--lo) 58%, black);
   text-shadow: 0 0.025em 0 rgb(255 255 255 / 0.55);
 }
+.ring-zero {
+  --hi: #f5c84b;
+  --lo: #b57a10;
+  position: relative;
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-inline: 0.03em -0.02em;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lo) 80%, black) 0deg 1deg, var(--hi) 1deg 2deg);
+  mask: radial-gradient(closest-side, transparent 54%, #000 54.6%);
+}
+.ring-zero::before {
+  content: "";
+  position: absolute;
+  inset: 2.5%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    var(--lo),
+    var(--hi) 12%,
+    #fffdf5 20%,
+    var(--hi) 28%,
+    var(--lo) 48%,
+    var(--hi) 62%,
+    #fffdf5 70%,
+    var(--hi) 78%,
+    var(--lo)
+  );
+}
 .tile:hover .medal {
   --sheen: 205deg;
 }

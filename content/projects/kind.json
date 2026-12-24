@@ -1,8 +1,8 @@
 {
   "slug": "kind",
   "title": "KIND",
-  "award": "1st Place — Study2Challenge National UI/UX Competition",
-  "description": "KIND is a dementia-focused app designed to empower caregivers of people living with dementia with the information, monitoring, and assistance they need to provide safer, more informed, and more confident care. By bringing essential caregiving guidance, condition monitoring, and support tools into one place, KIND helps caregivers better understand what is happening, respond to changes earlier, and manage the challenges of dementia without having to navigate them alone.",
+  "award": "1st Place — Study2Challenge National UI/UX Competition 2026",
+  "description": "KIND helps families care for someone with dementia at home. It shows them what to do in the moment, shares the work between relatives, and warns everyone if their loved one wanders off.\n\n## The problem\n\nMost family caregivers never get trained for this. In our survey, 11 of 15 main caregivers had never been given guidance on handling changes in behaviour, and 15 of 20 relatives felt guilty for not helping more.\n\n## What we designed\n\n- **Kindred moments:** music, old photos, and memories that calm someone and keep them connected to their family.\n- **Informed caregiving:** short lessons for the stage they're at, and step-by-step help during a crisis.\n- **Network:** shared tasks, shift handovers, and a report ready for the doctor.\n- **Daily safety:** a warning at the hours they're most likely to wander, live location, and a tag that helps a stranger call home.",
   "tags": [
     "product design",
     "ui/ux",
@@ -40,6 +40,53 @@
       "image": "/media/projects/kind/phones/4-safety.webp",
       "label": "Daily safety"
     }
+  ],
+  "highlights": [
+    {
+      "value": "35",
+      "label": "caregivers and family members surveyed"
+    },
+    {
+      "value": "93%",
+      "label": "of main caregivers had doubted whether a symptom was normal or an emergency"
+    },
+    {
+      "value": "24",
+      "label": "three-minute lessons, matched to the stage of dementia"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A survey of 15 main caregivers and 20 family members, interviews, and personas."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma screens for memories, learning, shared care, and safety alerts."
+    },
+    {
+      "title": "Solution map",
+      "detail": "Four pillars, each tied to a problem families told us about."
+    },
+    {
+      "title": "Design system",
+      "detail": "Colours, type, and components, with contrast and touch targets checked against WCAG 2.2."
+    },
+    {
+      "title": "Competitor analysis",
+      "detail": "Three dementia apps compared on five things families need."
+    }
+  ],
+  "skills": [
+    "User research",
+    "UI design",
+    "Prototyping",
+    "Design systems",
+    "Accessibility"
+  ],
+  "team": [
+    "Timothy Othniel Wahyudi",
+    "Debora Tendean"
   ],
   "sort_order": 0
 }

@@ -9,6 +9,8 @@ import { Nav, type NavItem } from "@/components/Nav";
 import { PhotoStrip } from "@/components/PhotoStrip";
 import { Reveal } from "@/components/Reveal";
 import { ToolIcon } from "@/components/ToolBadge";
+import { AwardCount } from "@/components/AwardCount";
+import { Strengths } from "@/components/Strengths";
 import { Work } from "@/components/Work";
 import {
   getAchievements,
@@ -17,6 +19,7 @@ import {
   getOffTheClockPhotos,
   getProfile,
   getProjects,
+  getStrengths,
   getTestimonials,
   getTools,
 } from "@/lib/content";
@@ -24,7 +27,7 @@ import {
 const HEADING = "display text-4xl md:text-6xl";
 
 export default async function HomePage() {
-  const [projects, profile, testimonials, photos, achievements, certificates, experiences, tools] =
+  const [projects, profile, testimonials, photos, achievements, certificates, experiences, tools, strengths] =
     await Promise.all([
       getProjects(),
       getProfile(),
@@ -34,16 +37,20 @@ export default async function HomePage() {
       getCertificates(),
       getExperiences(),
       getTools(),
+      getStrengths(),
     ]);
   const resumeUrl = profile.resume?.file_path ?? null;
   const wins = achievements.filter((a) => /^1st/i.test(a.rank)).length;
+  // Rounded down so it can only ever undersell: 13 reads "10+".
+  const awards = achievements.length >= 10 ? `${Math.floor(achievements.length / 10) * 10}+` : `${achievements.length}`;
   const hasSkills = certificates.length > 0 || tools.length > 0;
 
   const nav: NavItem[] = [
     { id: "work", label: "Work" },
+    ...(strengths.length ? [{ id: "strengths", label: "Skills" }] : []),
     ...(achievements.length ? [{ id: "achievements", label: "Achievements" }] : []),
     ...(experiences.length ? [{ id: "experience", label: "Experience" }] : []),
-    ...(hasSkills ? [{ id: "skills", label: "Skills" }] : []),
+    ...(hasSkills && !strengths.length ? [{ id: "skills", label: "Skills" }] : []),
     { id: "about", label: "About" },
     { id: "contact", label: "Contact" },
   ];
@@ -55,8 +62,10 @@ export default async function HomePage() {
       <main>
         <Hero
           name={profile.headline || "Portfolio"}
+          keywords={profile.keywords}
           tagline={profile.tagline}
           portrait={profile.hero_image_path}
+          awards={awards}
           wins={wins}
           resumeUrl={resumeUrl}
         />
@@ -66,13 +75,25 @@ export default async function HomePage() {
           <Work projects={projects} tools={tools} />
         </section>
 
+        {strengths.length ? (
+          <section id="strengths" className="py-24 md:py-36">
+            <div className="wrap">
+              <Reveal>
+                <h2 className={HEADING}>What I&rsquo;m good at</h2>
+              </Reveal>
+              <Strengths strengths={strengths} />
+            </div>
+          </section>
+        ) : null}
+
         {achievements.length ? (
-          <section id="achievements" className="py-24 md:py-36">
+          <section id="achievements" className="overflow-hidden bg-gradient-to-b from-[#fbeabb] via-white via-[70rem] to-white py-24 md:py-36">
             <div className="wrap">
               <Reveal>
                 <h2 className={HEADING}>Achievements &amp; Competitions</h2>
               </Reveal>
-              <div className="mt-10 md:mt-14">
+              <AwardCount count={awards} />
+              <div className="mt-16 md:mt-24">
                 <Achievements achievements={achievements} />
               </div>
             </div>

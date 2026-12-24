@@ -22,5 +22,48 @@
   ],
   "links": [],
   "tint": "#2fb3aa",
+  "highlights": [
+    {
+      "value": "87",
+      "label": "usability score (SUS), up from 72 in the first round"
+    },
+    {
+      "value": "53",
+      "label": "parents in Jakarta surveyed"
+    },
+    {
+      "value": "6.55",
+      "label": "out of 7 for ease of use, up from 4.67"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A survey of 53 parents, and interviews with parents and a dentist."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows for children and parents."
+    },
+    {
+      "title": "Partner dashboard",
+      "detail": "A web view for clinics and the health office to follow up."
+    },
+    {
+      "title": "Usability testing",
+      "detail": "Two rounds. We rewrote the results in plain words and split brushing into zones."
+    }
+  ],
+  "skills": [
+    "User research",
+    "UI design",
+    "Prototyping",
+    "Usability testing",
+    "UX writing"
+  ],
+  "team": [
+    "Gicelyn Cen",
+    "Fauziyyah Nurdin"
+  ],
   "sort_order": 7
 }

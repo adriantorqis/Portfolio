@@ -3,7 +3,7 @@
   "title": "3C for J&T Cargo",
   "subtitle": "Helping a big cargo network win customers who come back.",
   "award": null,
-  "description": "A case for J&T Cargo, made for the BOSSHIRE Business Case Competition 2026. J&T Cargo already has more than 4,000 outlets. Our job was to work out why more small businesses weren't using it.\n\n## What we found\n\nIn our pilot survey of 23 shippers, **72%** of small businesses knew J&T Cargo but only **28%** had shipped with it. Half had been charged a final price they didn't expect. Nothing gave them a reason to return.\n\n## The 3C Plan\n\n- **Cover:** grow where factories and small-business clusters already are, then link Makassar and Batam so trucks run full both ways.\n- **Capture:** meet businesses early through trade fairs, industrial estates, and a Cargo option inside the J&T Express app.\n- **Cultivate:** fixed prices, live tracking, points, and one business account, so there's a reason to book again.\n\nWe designed how Cargo would look inside the existing J&T Express app, and modelled the plan at Rp12.3bn with payback in about 2.5 years. The figures are our own projections.\n\nMade with Gicelyn Cen and Zaki Zanuar.",
+  "description": "A case for J&T Cargo, made for the BOSSHIRE Business Case Competition 2026. J&T Cargo already has more than 4,000 outlets. Our job was to work out why more small businesses weren't using it.\n\n## What we found\n\nIn our pilot survey of 23 shippers, **72%** of small businesses knew J&T Cargo but only **28%** had shipped with it. Half had been charged a final price they didn't expect. Nothing gave them a reason to return.\n\n## The 3C Plan\n\n- **Cover:** grow where factories and small-business clusters already are, then link Makassar and Batam so trucks run full both ways.\n- **Capture:** meet businesses early through trade fairs, industrial estates, and a Cargo option inside the J&T Express app.\n- **Cultivate:** fixed prices, live tracking, points, and one business account, so there's a reason to book again.\n\nWe designed how Cargo would look inside the existing J&T Express app, and modelled the plan at Rp12.3bn with payback in about 2.5 years. The figures are our own projections.",
   "tags": [
     "business case",
     "strategy",
@@ -21,5 +21,48 @@
   ],
   "links": [],
   "tint": "#3fb872",
+  "highlights": [
+    {
+      "value": "23",
+      "label": "shippers in our pilot survey"
+    },
+    {
+      "value": "Rp12.3bn",
+      "label": "three-part plan, costed"
+    },
+    {
+      "value": "2.5 yrs",
+      "label": "projected payback"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Business case",
+      "detail": "A pitch deck for J&T Cargo, from market gap to rollout."
+    },
+    {
+      "title": "Customer journey",
+      "detail": "Where shippers drop off, and why they don’t come back."
+    },
+    {
+      "title": "App screens",
+      "detail": "How Cargo would look inside the J&T Express app."
+    },
+    {
+      "title": "Financial model",
+      "detail": "Investment, return, and payback for the plan."
+    }
+  ],
+  "skills": [
+    "Business strategy",
+    "Journey mapping",
+    "UI design",
+    "Financial modelling",
+    "Pitching"
+  ],
+  "team": [
+    "Gicelyn Cen",
+    "Zaki Zanuar"
+  ],
   "sort_order": 12
 }

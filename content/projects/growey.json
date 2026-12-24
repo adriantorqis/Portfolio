@@ -2,7 +2,7 @@
   "slug": "growey",
   "title": "Growey*",
   "award": "1st Place — Switchfest UI/UX Competition 2026",
-  "description": "Growey is an ecosystem for parents and nannies to focus on the needs of the child. It brings task coordination, monitoring, nutrition tracking, and literacy development into one place, with an AI assistant helping both caregivers along the way.",
+  "description": "Growey* keeps working parents and nannies on the same page about a child's day: routines, meals, reading, and safety. Beebob, its AI helper, does the reminding so parents don't have to.\n\n## The problem\n\nInstructions are scattered across chats, calls, and notes. Parents worry all day, and nannies feel watched. In our survey, **86%** of parents said they often run into miscommunication with their nanny.\n\n## What we designed\n\n- **One shared plan:** routines with clear steps, times, and a person responsible.\n- **Beebob:** ask by voice or text. It finds a free slot, spots clashes, and reminds the nanny.\n- **Nutrition:** scan or log a meal and see what's still missing that day.\n- **Reading time:** interactive stories children read along with.\n- **Monitoring:** location, heart rate, and sleep from a kid's smartwatch.\n\n## What testing changed\n\nA parent said routines and the AI felt like separate places, so we rebuilt Home into one dashboard. A nanny said typing took too long, so we added voice and one-tap prompts.",
   "tags": [
     "product design",
     "ui/ux",
@@ -23,5 +23,52 @@
   "subtitle": "Plan together, care better.",
   "tint": "#f3a35c",
   "cover_focus": 0.4,
+  "highlights": [
+    {
+      "value": "1st",
+      "label": "of 180+ participants at Switchfest"
+    },
+    {
+      "value": "50",
+      "label": "parents surveyed, most with a nanny at home"
+    },
+    {
+      "value": "32",
+      "label": "colour tokens in the design system, with 15 text styles"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A survey of 50 parents, and interviews with a working parent and a nanny."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows for parents, nannies, and the child’s smartwatch."
+    },
+    {
+      "title": "Design system",
+      "detail": "Colour, spacing, and type tokens, reusable components, and 12 expressions for Beebob, the mascot."
+    },
+    {
+      "title": "Usability review",
+      "detail": "User testing, two design iterations, and a check against Nielsen’s 10 heuristics."
+    },
+    {
+      "title": "Business plan",
+      "detail": "A business model canvas, pricing, and market sizing."
+    }
+  ],
+  "skills": [
+    "User research",
+    "UI design",
+    "Design systems",
+    "Usability testing",
+    "Market sizing"
+  ],
+  "team": [
+    "Christian Andrew",
+    "Fauziyyah Nurdin"
+  ],
   "sort_order": 2
 }

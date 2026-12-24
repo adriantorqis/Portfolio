@@ -27,5 +27,39 @@
     }
   ],
   "tint": "#b06fd8",
+  "highlights": [
+    {
+      "value": "8",
+      "label": "week sprint plan, run with Scrum"
+    },
+    {
+      "value": "8",
+      "label": "product capabilities scoped and prioritised"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Product backlog",
+      "detail": "Prioritised features with requirements and acceptance criteria."
+    },
+    {
+      "title": "Project plan",
+      "detail": "Charter, work breakdown, critical path, and risk plan."
+    },
+    {
+      "title": "App design",
+      "detail": "User flows and paper prototypes through to final screens."
+    },
+    {
+      "title": "Business case",
+      "detail": "Financial projections and a premium plan."
+    }
+  ],
+  "skills": [
+    "Product ownership",
+    "Agile and Scrum",
+    "Backlog management",
+    "Project planning"
+  ],
   "sort_order": 14
 }

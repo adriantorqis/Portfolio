@@ -20,6 +20,12 @@ export type Project = {
   award: string | null; // e.g. "1st Place — ITTODAY UI/UX Competition 2026"
   role: string[];
   tools: string[];
+  // Up to three real numbers, shown large under the cover.
+  highlights: { value: string; label: string }[];
+  // The tangible outputs, shown as "What we made".
+  deliverables: { title: string; detail: string }[];
+  skills: string[];
+  team: string[]; // teammates, credited by name
   links: ProjectLink[]; // extra links beyond link_url (demo video, deck…)
   // The project's own colour, washed across the top of its tile.
   tint: string | null;
@@ -33,6 +39,9 @@ export type Project = {
   gallery: Photo[];
 };
 
+// One group in "What I'm good at".
+export type Strength = { title: string; skills: string[] };
+
 export type ProjectLink = { label: string; url: string };
 
 export type Resume = {
@@ -42,6 +51,7 @@ export type Resume = {
 
 export type Profile = {
   headline: string;
+  keywords: string[]; // the words that roll after the name in the hero
   tagline: string;
   bio: string;
   story: string;

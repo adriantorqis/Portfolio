@@ -26,5 +26,43 @@
   ],
   "tint": "#ff5c5c",
   "cover_focus": 0.35,
+  "highlights": [
+    {
+      "value": "7",
+      "label": "kinds of system diagram"
+    },
+    {
+      "value": "3",
+      "label": "user groups: customers, partners, and admins"
+    },
+    {
+      "value": "2",
+      "label": "services in one app: bookings and equipment"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "System models",
+      "detail": "Fishbone, data flow, use case, class, sequence, state, and activity diagrams."
+    },
+    {
+      "title": "System architecture",
+      "detail": "A three-tier design separating the app, the logic, and the database."
+    },
+    {
+      "title": "Mobile app design",
+      "detail": "Booking, payment, and equipment shopping flows."
+    },
+    {
+      "title": "Admin dashboards",
+      "detail": "Monthly bookings and quarterly sales reports."
+    }
+  ],
+  "skills": [
+    "Systems analysis",
+    "Data modelling",
+    "UI design",
+    "Business intelligence"
+  ],
   "sort_order": 13
 }

@@ -120,6 +120,9 @@ function LargeTile({
             {project.award.replace(" — ", ", ")}
           </p>
         ) : null}
+        {project.skills.length ? (
+          <p className="mx-auto mt-4 max-w-md text-balance text-sm text-ink/70">{project.skills.slice(0, 3).join(", ")}</p>
+        ) : null}
       </div>
       <div className="art">
         <CoverArt
@@ -153,6 +156,9 @@ function SmallTile({ project, onOpen }: { project: Project; onOpen: (origin: DOM
         <p className="mt-1.5 line-clamp-2 text-pretty leading-snug text-ink/70">
           {project.subtitle || plainSummary(project.description)}
         </p>
+        {project.skills.length ? (
+          <p className="mt-2 text-sm text-ink/70">{project.skills.slice(0, 2).join(", ")}</p>
+        ) : null}
       </div>
       <div className="art">
         <CoverArt

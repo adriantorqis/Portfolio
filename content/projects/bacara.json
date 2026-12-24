@@ -2,8 +2,8 @@
   "slug": "bacara",
   "title": "Bacara",
   "subtitle": "Adaptive Reading Companion",
-  "award": "2nd Place — InvoFest National UI/UX Competition",
-  "description": "Bacara is an AI-powered assistive reading ecosystem designed to help children with **dyslexia** access and understand conventional learning materials more independently.\n\nThe concept combines **Computer Vision** and **OCR** to transform printed textbooks and worksheets into customizable digital reading experiences. Through adjustable typography, personalized text layouts, and **Text-to-Speech**, children can interact with written content in ways that accommodate their individual reading preferences.\n\nBeyond accessibility, the platform introduces an **interactive AI companion** that supports children throughout their reading journey. Through contextual reading assistance, educational mini-games, and a gamified progression system, the companion grows alongside the child — turning everyday reading into a more engaging experience.\n\nThe ecosystem also explores optional **Smart Glasses** integration, enabling hands-free text capture, voice interaction, and audio-assisted reading.",
+  "award": "2nd Place — InvoFest National UI/UX Competition 2026",
+  "description": "Bacara helps children with dyslexia read their own schoolbooks. They take a photo of a page, and it comes back in a layout and voice that work for them.\n\n## The problem\n\nChildren want to read on their own, without help that makes them look different in class. In our survey of parents and teachers, **84%** said reading was a struggle and **76%** said the child needs someone beside them.\n\n## What we designed\n\n- **Scan:** turn a worksheet, book, or whiteboard into text, and check anything the camera wasn't sure about.\n- **Read and listen:** choose the font, spacing, background, and reading speed, then follow along word by word.\n- **Word Lens:** tap a hard word to hear it in parts, with a picture and a simple meaning.\n- **A companion:** a small character that celebrates effort, never speed. There are no timers.\n\n## What testing changed\n\nParents wanted children to land on reading straight away, so today's task moved to the top and Scan is always in view. We also made voice speed and practice level adjustable. Optional smart glasses are an idea for later.",
   "tags": [
     "product design",
     "ui/ux",
@@ -11,15 +11,60 @@
     "ai"
   ],
   "featured": false,
-  "link_url": null,
+  "link_url": "https://www.figma.com/proto/qWQGPlqC3ZRdbXy19wLgAc/Mabur-Dawur---Invovest-2026?node-id=134-9434&starting-point-node-id=134-9434",
   "file_path": null,
   "cover_image_path": null,
   "cover_media_kind": "image",
   "cover_poster_path": null,
   "role": [],
-  "tools": [],
+  "tools": [
+    "Figma"
+  ],
   "links": [],
   "tint": "#ff8f8f",
   "cover_focus": 0.285,
+  "highlights": [
+    {
+      "value": "50",
+      "label": "parents and teachers surveyed"
+    },
+    {
+      "value": "89",
+      "label": "usability score (SUS), where 68 is average"
+    },
+    {
+      "value": "88%",
+      "label": "wanted to scan a page and hear it read aloud"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A survey of 30 parents and 20 teachers, turned into an empathy map."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows, from scanning a page to reading and practice."
+    },
+    {
+      "title": "Information architecture",
+      "detail": "Four menus and one Scan button, so every path leads back to reading."
+    },
+    {
+      "title": "Usability testing",
+      "detail": "Ten tasks, followed by two design iterations."
+    },
+    {
+      "title": "Design system",
+      "detail": "Type and colours chosen for readability, with contrast checked against WCAG 2.2."
+    }
+  ],
+  "skills": [
+    "Accessibility",
+    "User research",
+    "Information architecture",
+    "UI design",
+    "Usability testing"
+  ],
   "sort_order": 6
 }

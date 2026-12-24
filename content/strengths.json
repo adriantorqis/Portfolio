@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Design",
+    "skills": [
+      "UI design",
+      "Prototyping",
+      "Design systems",
+      "Interaction design",
+      "Information architecture",
+      "Accessibility",
+      "UX writing"
+    ]
+  },
+  {
+    "title": "Research",
+    "skills": [
+      "User research",
+      "Usability testing",
+      "Survey design",
+      "Market research",
+      "Journey mapping",
+      "Statistics"
+    ]
+  },
+  {
+    "title": "Business",
+    "skills": [
+      "Business strategy",
+      "Financial modelling",
+      "Market sizing",
+      "Product metrics",
+      "Risk analysis",
+      "Pitching"
+    ]
+  },
+  {
+    "title": "Product & systems",
+    "skills": [
+      "Product ownership",
+      "Agile and Scrum",
+      "Project planning",
+      "Systems analysis",
+      "Database design",
+      "Process mapping"
+    ]
+  }
+]

@@ -23,9 +23,12 @@ export function ProjectDetail({
   tools: Tool[];
   onClose: () => void;
 }) {
+  // The opening paragraph introduces the project; the proof and the outputs
+  // come next, then the rest of the story.
+  const [lead, ...rest] = project.description.split(/\n\s*\n/);
   const headingId = `project-detail-${project.slug}`;
   const rank = awardRank(project.award);
-  const hasFacts = project.role.length || project.tools.length || project.tags.length;
+  const hasFacts = project.role.length || project.skills.length || project.tools.length || project.team.length;
 
   return (
     <Sheet variant="page" origin={origin} title={project.title} labelledBy={headingId} onClose={onClose}>
@@ -69,8 +72,35 @@ export function ProjectDetail({
       </div>
 
       <div className="wrap py-16 md:py-24">
-        <div className={hasFacts ? "grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16" : ""}>
-          <RichText source={project.description} className="max-w-[42rem] md:text-lg" />
+        <RichText source={lead} className="mx-auto max-w-3xl text-pretty text-xl text-ink! md:text-2xl md:leading-snug" />
+
+        {project.highlights.length ? (
+          <dl className={`mt-14 grid gap-x-10 gap-y-9 md:mt-20 ${project.highlights.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+            {project.highlights.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end border-t border-line pt-5">
+                <dt className="mt-2 max-w-[17rem] leading-snug text-muted">{item.label}</dt>
+                <dd className="display text-5xl lg:text-6xl">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {project.deliverables.length ? (
+          <div className="mt-16 rounded-[1.75rem] bg-surface px-6 py-10 md:mt-24 md:px-12 md:py-14">
+            <h3 className="display text-3xl md:text-4xl">What we made</h3>
+            <dl className="mt-8 grid gap-x-12 gap-y-7 md:mt-10 md:grid-cols-2">
+              {project.deliverables.map((item) => (
+                <div key={item.title}>
+                  <dt className="text-lg font-semibold">{item.title}</dt>
+                  <dd className="mt-1 max-w-[30rem] leading-relaxed text-muted">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : null}
+
+        <div className={hasFacts ? "mt-16 md:mt-24 grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16" : ""}>
+          <RichText source={rest.join("\n\n")} className="max-w-[42rem] md:text-lg [&>h3:first-child]:pt-0" />
 
           {hasFacts ? (
             <dl className="space-y-7 self-start text-[0.9375rem] md:sticky md:top-24">
@@ -80,6 +110,16 @@ export function ProjectDetail({
                   {project.role.map((r) => (
                     <dd key={r} className="mt-1 text-muted">
                       {r}
+                    </dd>
+                  ))}
+                </div>
+              ) : null}
+              {project.skills.length ? (
+                <div>
+                  <dt className="font-semibold">Skills</dt>
+                  {project.skills.map((s) => (
+                    <dd key={s} className="mt-1 text-muted">
+                      {s}
                     </dd>
                   ))}
                 </div>
@@ -104,10 +144,14 @@ export function ProjectDetail({
                   </dd>
                 </div>
               ) : null}
-              {project.tags.length ? (
+              {project.team.length ? (
                 <div>
-                  <dt className="font-semibold">Focus</dt>
-                  <dd className="mt-1 text-muted first-letter:uppercase">{project.tags.join(", ")}</dd>
+                  <dt className="font-semibold">Made with</dt>
+                  {project.team.map((name) => (
+                    <dd key={name} className="mt-1 text-muted">
+                      {name}
+                    </dd>
+                  ))}
                 </div>
               ) : null}
             </dl>

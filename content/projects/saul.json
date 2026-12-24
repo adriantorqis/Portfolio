@@ -2,7 +2,7 @@
   "slug": "saul",
   "title": "Saul",
   "award": "2nd Place — ISFEST UI/UX Competition 2026",
-  "description": "Saul is a friction-based financial habit app that gives impulsive buyers a decision window before they buy, and builds saving habits with dedicated saving features.",
+  "description": "Saul puts a short pause between wanting something and buying it. It's made for young people who know how to budget but still get caught by promos, trends, and one-tap checkouts.\n\n## The problem\n\nIn our survey of 300 people, **70%** never track their income and spending. Most small purchases feel harmless at the time, and the damage only shows at the end of the month.\n\n## What we designed\n\n- **Guard:** set your own rules, like no live sales after dark. Saul makes you stop and think before the app opens.\n- **Forecast:** see how today's spending pushes back the thing you're saving for.\n- **Home screen widget:** today's budget without opening the app.\n- **Squads:** save towards one goal with friends.\n- **Streaks you can win back:** by reflecting on what happened, not by paying.",
   "tags": [
     "product design",
     "ui/ux",
@@ -23,5 +23,53 @@
   "subtitle": "Spending Awareness and Understanding Loop.",
   "tint": "#a855ff",
   "cover_focus": 0.43,
+  "highlights": [
+    {
+      "value": "300",
+      "label": "survey responses"
+    },
+    {
+      "value": "81",
+      "label": "usability score (SUS), up from 58 in the first round"
+    },
+    {
+      "value": "68%",
+      "label": "wanted a pause before certain purchases"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A 300-response survey, user interviews, and three personas."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows for forecasting, spending rules, and shared savings."
+    },
+    {
+      "title": "Usability testing",
+      "detail": "Two rounds. We redesigned the pause flow to feel more personal."
+    },
+    {
+      "title": "Pricing model",
+      "detail": "Three plans, with the core habit tools always free."
+    },
+    {
+      "title": "Competitor analysis",
+      "detail": "Budgeting and app-blocking tools compared."
+    }
+  ],
+  "skills": [
+    "Survey design",
+    "Behavioural design",
+    "UI design",
+    "Usability testing",
+    "Business modelling"
+  ],
+  "team": [
+    "Christian Andrew",
+    "Kennes Jansen",
+    "Muhammad Faiz Zaldi"
+  ],
   "sort_order": 5
 }

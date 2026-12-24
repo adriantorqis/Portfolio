@@ -22,5 +22,44 @@
   ],
   "links": [],
   "tint": "#5b7cff",
+  "highlights": [
+    {
+      "value": "15",
+      "label": "use cases designed"
+    },
+    {
+      "value": "16",
+      "label": "tables in the database"
+    },
+    {
+      "value": "4",
+      "label": "points where AI helps, each checked by a person"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Client research",
+      "detail": "An interview with the Head of Marketing, and a root cause analysis."
+    },
+    {
+      "title": "System design",
+      "detail": "Use cases, process flows, and an entity relationship diagram."
+    },
+    {
+      "title": "Web workspace",
+      "detail": "High-fidelity screens from brief to analytics."
+    },
+    {
+      "title": "Influencer portal",
+      "detail": "A mobile view for briefs, uploads, and revisions."
+    }
+  ],
+  "skills": [
+    "Systems analysis",
+    "Database design",
+    "Process mapping",
+    "UI design",
+    "AI product design"
+  ],
   "sort_order": 11
 }

@@ -1,8 +1,8 @@
 {
   "slug": "cirql",
   "title": "CIRQL",
-  "award": "1st Place — Inception National UI/UX Competition",
-  "description": "CIRQL is a sustainability-focused digital platform designed to transform how people understand, use, and dispose of electronic devices. Built around the principles of a circular economy, CIRQL aims to reduce electronic waste (e-waste) by helping users make more responsible decisions throughout the lifecycle of their devices, from ownership and maintenance to repair, reuse, and responsible recycling.",
+  "award": "1st Place — Inception National UI/UX Competition 2026",
+  "description": "CIRQL helps you work out what's wrong with a broken device, fix it safely, or hand it on properly, so it doesn't end up in a drawer or a landfill.\n\n## The problem\n\nPeople want to repair things. In our survey, **80%** would rather fix a device than throw it away, but **49%** can't tell what's wrong and **40%** don't know how to fix it. **70%** are often unsure how to get rid of e-waste.\n\n## What we designed\n\n- **Check:** describe the problem or show it with a photo, video, or sound, and get a first diagnosis that says how sure it is.\n- **Access:** step-by-step repair guidance, with a clear warning when it isn't safe to continue.\n- **Reach:** compare quotes and reviews, then book a repair shop.\n- **Enable:** wipe your data and find an official drop-off point.\n\n## What testing changed\n\nIn the first round, people didn't know where to start because the home screen had six equal cards. We cut it down to one main action, and the usability score (SUS) went from **59 to 89**.",
   "tags": [
     "product design",
     "ui/ux",
@@ -23,5 +23,52 @@
   "subtitle": "Keep tech in circulation.",
   "tint": "#cfee3f",
   "cover_focus": 0.35,
+  "highlights": [
+    {
+      "value": "89",
+      "label": "usability score (SUS), up from 59 in the first round"
+    },
+    {
+      "value": "53",
+      "label": "people surveyed about broken devices"
+    },
+    {
+      "value": "49%",
+      "label": "said they struggle to tell what’s wrong"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "User research",
+      "detail": "A survey of 53 people, plus a persona and a ranked problem map."
+    },
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows, from diagnosis to repair, booking, and recycling."
+    },
+    {
+      "title": "Usability testing",
+      "detail": "Ten tasks across two rounds. The home screen went through three versions."
+    },
+    {
+      "title": "Design system",
+      "detail": "Colours, type scale, components, and spacing."
+    },
+    {
+      "title": "Competitor analysis",
+      "detail": "Five repair and e-waste apps compared across seven features."
+    }
+  ],
+  "skills": [
+    "User research",
+    "UI design",
+    "Prototyping",
+    "Usability testing",
+    "Design systems"
+  ],
+  "team": [
+    "Christian Andrew",
+    "Angela Octaviana"
+  ],
   "sort_order": 4
 }

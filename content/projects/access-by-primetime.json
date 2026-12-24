@@ -2,7 +2,7 @@
   "slug": "access-by-primetime",
   "title": "ACCESS by PrimeTime",
   "award": null,
-  "description": "ACCESS aims to empower people with mobility disabilities to confidently navigate public spaces by knowing where they can go, how to get there, when to visit, and what accessibility conditions they can expect along the way. Rather than simply showing accessible places, ACCESS helps users understand the entire journey — from entrances, elevators, ramps, and accessible facilities to real-time conditions — so they can plan ahead, avoid unnecessary barriers, and experience greater independence when moving through the city.",
+  "description": "ACCESS helps people with mobility disabilities plan a trip and know what to expect before they leave: entrances, ramps, lifts, toilets, and whether anything is out of order today.\n\n## The problem\n\nA place can be listed as accessible and still have a broken lift. People have to piece together information about the venue, the transport, and who can help if something goes wrong.\n\n## What we designed\n\n- **Mobility Match:** set how you move, and routes and places adjust to it.\n- **Outing Orientation:** see a venue's facilities and live alerts before you go.\n- **Verified Access:** book a trusted companion for the trip.\n- **Emergency Support:** share your live location and alert your caregiver.",
   "tags": [
     "product design",
     "ui/ux",
@@ -23,5 +23,29 @@
   "subtitle": "Know where you can go, and how to get there.",
   "tint": "#6b95ff",
   "cover_focus": 0.5,
+  "deliverables": [
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows for planning a trip, checking a place, and getting help on the way."
+    },
+    {
+      "title": "MOVE framework",
+      "detail": "Four pillars that connect each barrier to a feature."
+    },
+    {
+      "title": "Stakeholder map",
+      "detail": "How travellers, families, companions, and a transport partner fit together."
+    },
+    {
+      "title": "Executive summary",
+      "detail": "The whole case on one page."
+    }
+  ],
+  "skills": [
+    "Accessibility",
+    "UI design",
+    "Prototyping",
+    "Stakeholder mapping"
+  ],
   "sort_order": 10
 }

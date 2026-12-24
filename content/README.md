@@ -58,6 +58,7 @@ email, socials, hero portrait, résumé:
 ```json
 {
   "headline": "Adrian",
+  "keywords": ["innovator", "creative"],
   "tagline": "The one line in the opening.",
   "bio": "First paragraph.\n\nSecond paragraph.",
   "story": "The \"off the clock\" section.",
@@ -165,8 +166,22 @@ Optional fields in each `content/projects/<slug>.json`:
 "award": "1st Place — ITTODAY UI/UX Competition 2026",
 "role": ["UI/UX Designer", "UX Researcher"],
 "tools": ["Figma", "Maze"],
+"skills": ["User research", "UI design"],
+"highlights": [{ "value": "300", "label": "survey responses" }],
+"deliverables": [{ "title": "Interactive prototype", "detail": "High-fidelity Figma flows…" }],
+"team": ["Teammate Name"],
 "links": [{ "label": "Demo video", "url": "https://…" }]
 ```
+
+- `highlights` are up to three real numbers, shown large.
+- `deliverables` are the things you made, shown as "What we made".
+- The first three `skills` also show on the project's tile.
+- The first paragraph of `description` opens the page; the rest comes after.
+
+## What I'm good at
+
+`content/strengths.json` is the list of skills, in groups. The award total ("10+") counts the entries in `achievements.json`, rounded
+down to the nearest ten.
 
 ## Tools
 

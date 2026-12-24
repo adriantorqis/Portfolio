@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
-import type { Achievement, Certificate, Experience, Tool, Photo, Profile, Project, Testimonial } from "./types";
+import type { Achievement, Certificate, Experience, Tool, Photo, Profile, Project, Strength, Testimonial } from "./types";
 
 // Content lives in /content as hand-edited JSON, read at build time — there
 // is no database and no runtime fetch, so the site is fully static. Uses
@@ -38,6 +38,7 @@ export async function getProfile(): Promise<Profile> {
   const data = readJson<Partial<Profile>>("profile.json") ?? {};
   return {
     headline: data.headline ?? "",
+    keywords: data.keywords ?? [],
     tagline: data.tagline ?? "",
     bio: data.bio ?? "",
     story: data.story ?? "",
@@ -53,6 +54,13 @@ export async function getProfile(): Promise<Profile> {
 export async function getTestimonials(): Promise<Testimonial[]> {
   const data = readJson<Testimonial[]>("testimonials.json") ?? [];
   return [...data].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+}
+
+export async function getStrengths(): Promise<Strength[]> {
+  const data = readJson<Partial<Strength>[]>("strengths.json") ?? [];
+  return data
+    .filter((s) => s.title && s.skills?.length)
+    .map((s) => ({ title: s.title!, skills: s.skills! }));
 }
 
 export async function getAchievements(): Promise<Achievement[]> {
@@ -136,6 +144,10 @@ export async function getProjects(): Promise<Project[]> {
       award: data.award ?? null,
       role: data.role ?? [],
       tools: data.tools ?? [],
+      highlights: data.highlights ?? [],
+      deliverables: data.deliverables ?? [],
+      skills: data.skills ?? [],
+      team: data.team ?? [],
       links: (data.links ?? []).filter((l) => l?.label && l?.url),
       tint: data.tint ?? null,
       cover_focus: data.cover_focus ?? 0,

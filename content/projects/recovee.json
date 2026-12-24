@@ -22,5 +22,43 @@
   ],
   "links": [],
   "tint": "#4fc389",
+  "highlights": [
+    {
+      "value": "84",
+      "label": "usability score (SUS), up from 74.5 in the first round"
+    },
+    {
+      "value": "42%",
+      "label": "less time per task after the redesign"
+    },
+    {
+      "value": "5%",
+      "label": "misclicks, down from 19%"
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Interactive prototype",
+      "detail": "High-fidelity Figma flows for medicine, live readings, and family care."
+    },
+    {
+      "title": "Emergency flow",
+      "detail": "Three checks before the app calls for help, to avoid false alarms."
+    },
+    {
+      "title": "Usability testing",
+      "detail": "Two rounds, measuring time, misclicks, and success for each task."
+    },
+    {
+      "title": "Design iterations",
+      "detail": "The Today and Meds pages rebuilt around what to do next."
+    }
+  ],
+  "skills": [
+    "UI design",
+    "Interaction design",
+    "Prototyping",
+    "Usability testing"
+  ],
   "sort_order": 8
 }
